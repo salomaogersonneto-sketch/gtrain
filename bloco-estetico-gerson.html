@@ -210,7 +210,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
   <div class="rule"><b>R1</b><div><strong>Dupla progressão.</strong> Sobe repetição dentro do range primeiro. Carga só sobe (+2,5 kg superiores / +5 kg inferiores) quando TODAS as séries baterem o teto do range em 2 sessões seguidas.</div></div>
   <div class="rule"><b>R2</b><div><strong>Teto de esforço.</strong> Máximo 2 séries a RPE 9 por sessão. Zero séries até a falha. Sessão bem executada termina com reserva.</div></div>
   <div class="rule"><b>R3</b><div><strong>Feeders.</strong> Primeiro composto do dia: 2 feeders antes das séries válidas. Não contam como volume.</div></div>
-  <div class="rule"><b>R4</b><div><strong>Técnica intensificadora.</strong> Máximo 1 por sessão, só no exercício marcado FINISHER, e só na Semana 4. Fora disso, séries retas.</div></div>
+  <div class="rule"><b>R4</b><div><strong>Técnica intensificadora.</strong> Máximo 1 por sessão, só no exercício marcado FINISHER, nas Semanas 3 e 4. Fora disso, séries retas. Empilhar técnica é o erro do programa anterior — não repete.</div></div>
   <div class="rule"><b>R5</b><div><strong>Cadência.</strong> 2s concêntrica · 1-2s pico · 2-3s excêntrica nos isoladores de ponto falho (laterais, crossover, remada aberta).</div></div>
   <div class="rule"><b>R6</b><div><strong>Cargas "calibrar".</strong> Na Semana 1, encontre a carga que fecha o range a RPE 7 e anote no campo kg. Ela vira sua referência do bloco.</div></div>
 
@@ -220,7 +220,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
     <div class="vol"><div class="v">12</div><span class="k">Peito superior<br>séries/sem</span></div>
     <div class="vol"><div class="v">15</div><span class="k">Meio de costas<br>séries/sem</span></div>
     <div class="vol"><div class="v">9</div><span class="k">Largura (lats)<br>séries/sem</span></div>
-    <div class="vol"><div class="v">18</div><span class="k">Perna<br>séries/sem</span></div>
+    <div class="vol"><div class="v">21</div><span class="k">Perna<br>séries/sem</span></div>
     <div class="vol"><div class="v">8</div><span class="k">Posterior ombro<br>séries/sem</span></div>
     <div class="vol"><div class="v">8</div><span class="k">Bíceps<br>séries/sem</span></div>
     <div class="vol"><div class="v">8</div><span class="k">Tríceps<br>séries/sem</span></div>
@@ -245,8 +245,8 @@ const WEEKS = {
   2:{label:"Acúmulo",rpe:"RPE 7-8",tech:false,mult:1,
      desc:"Mesmas cargas da Semana 1. Objetivo: subir repetições dentro do range. Anote em quais exercícios você bateu o TETO do range em todas as séries.",
      cardio:"Cardio conforme o dia."},
-  3:{label:"Progressão",rpe:"RPE 8",tech:false,mult:1,
-     desc:"Onde você bateu o teto do range nas Semanas 1 E 2: +2,5 kg (superiores) ou +5 kg (inferiores) e volte ao piso do range. Onde não bateu, mantém carga e segue subindo repetição.",
+  3:{label:"Progressão",rpe:"RPE 8",tech:true,mult:1,
+     desc:"Onde você bateu o teto do range nas Semanas 1 E 2: +2,5 kg (superiores) ou +5 kg (inferiores) e volte ao piso do range. Onde não bateu, mantém carga e segue subindo repetição. Técnica intensificadora liberada SÓ no FINISHER do dia, última série.",
      cardio:"Cardio conforme o dia."},
   4:{label:"Pico",rpe:"RPE 8-9",tech:true,mult:1,
      desc:"Semana mais pesada do bloco. Até 2 séries por sessão podem chegar a RPE 9 (nunca falha). Técnica intensificadora LIBERADA apenas no exercício FINISHER de cada dia, na última série.",
@@ -287,13 +287,14 @@ const DAYS = [
    {n:"Cadeira Extensora",tag:["QUAD"],load:"120",feed:0,sets:2,reps:"12–15",rest:75,cue:"Pico de contração 2s no topo.",fin:"Dropset: 2 quedas de ~25% na última série"},
    {n:"Panturrilha Máquina",tag:["PANT"],load:"135",feed:0,sets:4,reps:"10–15",rest:60,cue:"Pausa de 2s no alongamento embaixo. Sem quicar."}
   ]},
- {id:"qui",d:"QUI",g:"Ombro",title:"Delt Lateral",em:"+ Tríceps",foco:"PF2",
+ {id:"qui",d:"QUI",g:"Ombro",title:"Delt Lateral",em:"+ Tríceps + Quad",foco:"PF2 · QUAD",
   cardio:{t:"ZONA 2",p:"<b>25 min esteira ou escada</b> pós-treino · FC 130–140 bpm."},
   ex:[
    {n:"Desenvolvimento Militar Sentado",tag:["COMPOSTO"],load:"55",feed:2,sets:3,reps:"6–8",rest:120,cue:"Único press do dia. Desce até a linha da orelha, sobe sem hiperextender lombar."},
    {n:"Elevação Lateral Máquina",tag:["PF2"],load:"40",feed:0,sets:4,reps:"10–12",rest:60,cue:"Range um pouco mais pesado que na segunda. Controle total na descida."},
    {n:"Elevação Lateral Unilateral na Polia",tag:["PF2"],load:"",feed:0,sets:3,reps:"12–15",rest:60,cue:"Polia na altura do quadril, atrás do corpo. Tensão contínua no deltoide médio. Cadência R5."},
    {n:"Crucifixo Inverso Unilateral na Polia",tag:["POST. OMBRO"],load:"",feed:0,sets:2,reps:"12–15",rest:60,cue:"Complemento leve de posterior. Sem pausa longa entre lados."},
+   {n:"Cadeira Extensora (2ª frequência)",tag:["QUAD"],load:"105",feed:0,sets:3,reps:"12–15",rest:75,cue:"Estímulo extra de quadríceps no meio da semana, ~85% da carga de quarta. Pico de 2s no topo, sem levar a RPE 9."},
    {n:"Tríceps Corda",tag:["TRÍCEPS"],load:"55",feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelo fixo, abre a corda no final."},
    {n:"Tríceps Francês Unilateral na Polia",tag:["TRÍCEPS"],load:"",feed:0,sets:2,reps:"12–15",rest:60,cue:"Alongamento máximo da cabeça longa atrás da cabeça.",fin:"Dropset: 2 quedas de ~25% na última série"}
   ]},
@@ -405,7 +406,7 @@ function renderSession(){
       const cls=t==="PF1"?"tpf1":t==="PF2"?"tpf2":t==="PF3"?"tpf3":"";
       return `<span class="tag ${cls}">${t}</span>`;
     }).join("");
-    const fin=ex.fin?`<span class="tag tfin ${wk.tech?'':'off'}">FINISHER${wk.tech?' · ATIVO':' · S4'}</span>`:"";
+    const fin=ex.fin?`<span class="tag tfin ${wk.tech?'':'off'}">FINISHER${wk.tech?' · ATIVO':' · S3-S4'}</span>`:"";
     const savedLoad=store.get(loadKey(d.id,ei),ex.load);
     const feed=ex.feed?`<span class="feeders">${ex.feed}× feeder</span>`:"";
     let boxes="";
