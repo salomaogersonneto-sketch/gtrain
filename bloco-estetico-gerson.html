@@ -52,7 +52,7 @@ h1 span{color:var(--acc)}
 .pf3{color:var(--pf3);border-color:var(--pf3)}
 
 /* ---------- VIEW NAV ---------- */
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 6px;position:sticky;top:0;z-index:60;background:var(--bg);padding:10px 0 6px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 6px;position:sticky;top:0;z-index:60;background:var(--bg);padding:10px 0 6px}
 .nv{
   font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;
   background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 4px;
@@ -262,6 +262,7 @@ footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--txt);font-fam
   <div class="nv" data-v="treino">Treino</div>
   <div class="nv" data-v="tecnicas">Técnicas</div>
   <div class="nv" data-v="progressao">Progressão</div>
+  <div class="nv" data-v="coach">Coach</div>
 </div>
 
 <!-- ===== VIEW: TREINO ===== -->
@@ -370,6 +371,53 @@ footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--txt);font-fam
   <div id="progtables"></div>
 </div>
 
+<!-- ===== VIEW: COACH ===== -->
+<div id="view-coach" style="display:none">
+  <h3 class="sec" style="margin-top:14px">Auditoria da <span>sessão</span></h3>
+  <p class="pnote">Este é o critério do coach, por escrito. Depois de cada treino, rode o log contra esta lista — ou cole o log no projeto Training Log do Claude, que segue exatamente estas regras.</p>
+
+  <div class="tec">
+    <h4>Checklist pós-sessão <span>2 min</span></h4>
+    <div class="how"><b>Passe o log nestas 5 perguntas</b>
+    1. Todas as séries dentro do range de repetições?<br>
+    2. Algum RPE acima do teto da semana? (mais de 2 séries a 9 = violação)<br>
+    3. Técnica usada só no FINISHER, e só em S3-S4?<br>
+    4. Descanso respeitado como piso nos compostos?<br>
+    5. Alguma dor articular (não muscular)? Se sim, troca o exercício via ⇄ na próxima sessão.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Autorização de carga <span>Regra fria</span></h4>
+    <p>Sobe o incremento do exercício (aba Progressão) SOMENTE se todas as séries bateram o TETO do range em 2 sessões consecutivas. Qualquer outra situação: mantém a carga e persegue repetições. Sensação de "tava leve" não autoriza nada.</p>
+  </div>
+
+  <div class="tec">
+    <h4>Red flags e correções <span>Se X → faça Y</span></h4>
+    <div class="how"><b>Aplicar na sessão seguinte</b>
+    • Mais de 2 séries a RPE 9 → reduz 5% a carga do exercício violado.<br>
+    • Repetições caindo 3+ da 1ª para a 3ª série → +30s de descanso nesse exercício.<br>
+    • Mesmo exercício sem progresso (reps ou carga) por 3 semanas → troca pelo substituto ⇄ e recalibra.<br>
+    • Prontidão vermelha 3+ dias seguidos → corta o HIIT da semana inteira e dorme; o problema não é treino.<br>
+    • Dor articular que persiste 2 sessões → remove o exercício, mantém o substituto, procura avaliação.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Fim do bloco — decisão do Bloco 02 <span>Semana 6</span></h4>
+    <p>Após o deload: fotos padronizadas (manhã, jejum, frente/lado/costas, mesma luz da referência de 10/07/2026) e comparação honesta.</p>
+    <div class="how"><b>Árvore de decisão</b>
+    • Laterais e peito superior visivelmente melhores → Bloco 02 mantém a MESMA ênfase por mais 1 ciclo (ponto falho leva 2-3 blocos).<br>
+    • Meio de costas ficou atrás dos outros dois → Bloco 02 sobe PF1 para 18 séries/sem e reduz peito para manutenção (8-10).<br>
+    • Nenhum incremento de carga nos compostos na S4 → Bloco 02 corta 10-15% do volume total e sobe intensidade (ranges 5-8).<br>
+    • Pernas estagnadas → aceitar 2º dia de perna ou aumentar a extensora de quinta para 4 séries + flexora 2 séries.<br>
+    • Em TODOS os cenários: manter zero elevação frontal.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Contra você mesmo <span>Leia na dúvida</span></h4>
+    <p>Seus dois padrões documentados: adicionar volume além do prescrito ("teimosia") e trocar de programa no meio do bloco. Quando vier a coceira de adicionar série, exercício ou técnica: a resposta já foi dada no dia em que o bloco foi desenhado, com a cabeça fria. Executar o combinado É o avançado. 5 semanas, depois conversamos.</p>
+  </div>
+</div>
+
 <footer>
   BLOCO ESTÉTICO 01 · GERSON SALOMÃO · BODYTECH SLZ<br>
   DELT ANTERIOR: ZERO TRABALHO DIRETO (JÁ COBERTO PELOS PRESSES) · DOMINGO OFF TOTAL<br>
@@ -475,7 +523,7 @@ let dayIdx=parseInt(store.get("day","0"));
 let view=store.get("view","treino");
 if(!(week>=1&&week<=5))week=1;
 if(!(dayIdx>=0&&dayIdx<7))dayIdx=0;
-if(!["treino","tecnicas","progressao"].includes(view))view="treino";
+if(!["treino","tecnicas","progressao","coach"].includes(view))view="treino";
 
 const effSets=(base)=>week===5?Math.max(2,Math.round(base*WEEKS[5].mult)):base;
 const setKey=(d,e,s)=>`w${week}_${d}_e${e}_s${s}`;
@@ -552,6 +600,7 @@ function renderNav(){
   document.getElementById("view-treino").style.display=view==="treino"?"":"none";
   document.getElementById("view-tecnicas").style.display=view==="tecnicas"?"":"none";
   document.getElementById("view-progressao").style.display=view==="progressao"?"":"none";
+  document.getElementById("view-coach").style.display=view==="coach"?"":"none";
 }
 
 /* ================= TREINO ================= */
