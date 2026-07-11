@@ -703,7 +703,7 @@ function renderSession(){
         </div>
         ${ex.alts?`<button class="swapbtn" data-d="${d.id}" data-e="${ei}">⇄ trocar</button>`:""}
       </div>
-      <div class="ex-cue">${nm.swapped?"Substituto equivalente: mesmo range e mesma função. Recalibre a carga se necessário.":ex.cue}${ex.fin&&wk.tech?`<br><span class="dropcalc">▸ ${ex.fin} (única técnica da sessão).${dropLine}</span>`:""}</div>
+      <div class="ex-cue">${nm.swapped?"Substituto equivalente: mesmo range e mesma função. Recalibre a carga se necessário.":ex.cue}${ex.fin?(wk.tech?`<br><span class="dropcalc">▸ ${ex.fin} — ATIVA nesta semana (única técnica da sessão).${dropLine}</span>`:`<br><span style="color:var(--dim)">▸ Técnica deste finisher: ${ex.fin}. Bloqueada agora — libera nas Semanas 3 e 4.</span>`):""}</div>
       <div class="ex-grid">
         <div class="cell"><span class="lb">Séries${deload}</span><span class="vl">${n}×</span></div>
         <div class="cell"><span class="lb">Reps</span><span class="vl">${ex.reps}</span></div>
