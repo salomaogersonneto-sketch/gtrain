@@ -240,6 +240,9 @@ h3.sec span{color:var(--acc)}
 .ptab tr:last-child td{border-bottom:none}
 .ptab .ld{font-family:'IBM Plex Mono',monospace;font-weight:700;white-space:nowrap}
 .ptab .inc{font-family:'IBM Plex Mono',monospace;color:var(--acc);font-weight:700;white-space:nowrap}
+.ptab input{width:56px;background:none;border:none;border-bottom:1.5px dashed var(--dim);color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;text-align:center;outline:none}
+.ptab input::placeholder{color:var(--dim);font-weight:400;font-size:10px}
+.pleg{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);margin:-2px 0 4px}
 .pnote{font-size:12.5px;color:var(--dim);line-height:1.55;margin:10px 2px 18px}
 
 /* ---------- TIMER ---------- */
@@ -897,19 +900,49 @@ function renderSession(){
 }
 
 /* ================= PROGRESSÃO ================= */
-function spark(vals){
-  if(!vals.length)return "";
+const GCOLORS=["#0d8f83","#b17607","#8a7f68","#5b8fb9"];
+function gymPrefix(g){return g===0?"":`g${g}_`}
+function gymSeries(did,ei){
+  const out=[];
+  gyms.forEach((name,g)=>{
+    const vals=[];
+    for(let w=1;w<=5;w++){
+      const v=parseFloat(store.get(`w${w}_${gymPrefix(g)}load_${did}_e${ei}`,""));
+      if(!isNaN(v))vals.push({w:w,v:v});
+    }
+    if(vals.length)out.push({g:g,name:name,vals:vals});
+  });
+  return out;
+}
+function spark(series){
+  if(!series.length)return "";
+  const all=series.flatMap(s=>s.vals.map(o=>o.v));
   const xs=w=>16+(w-1)*57;
-  const vmin=Math.min(...vals.map(o=>o.v)),vmax=Math.max(...vals.map(o=>o.v));
+  const vmin=Math.min(...all),vmax=Math.max(...all);
   const ys=v=>vmax===vmin?26:(40-((v-vmin)/(vmax-vmin))*24);
-  const pts=vals.map(o=>`${xs(o.w)},${ys(o.v)}`).join(" ");
-  const dots=vals.map(o=>`<circle cx="${xs(o.w)}" cy="${ys(o.v)}" r="3" fill="#e85d04"/><text x="${xs(o.w)}" y="${ys(o.v)-7}" font-size="8.5" text-anchor="middle" fill="#6e6450" font-family="monospace">${o.v}</text>`).join("");
-  const wl=vals.map(o=>`<text x="${xs(o.w)}" y="52" font-size="8" text-anchor="middle" fill="#b0a488" font-family="monospace">S${o.w}</text>`).join("");
-  return `<svg viewBox="0 0 254 56" width="248" height="55" xmlns="http://www.w3.org/2000/svg">${vals.length>1?`<polyline points="${pts}" fill="none" stroke="#e85d04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`:""}${dots}${wl}</svg>`;
+  let svg="";
+  series.forEach(s=>{
+    const act=s.g===gym;
+    const col=act?"#e85d04":GCOLORS[s.g%GCOLORS.length];
+    const pts=s.vals.map(o=>`${xs(o.w)},${ys(o.v)}`).join(" ");
+    if(s.vals.length>1)svg+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${act?2:1.2}" stroke-opacity="${act?1:.55}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    svg+=s.vals.map(o=>`<circle cx="${xs(o.w)}" cy="${ys(o.v)}" r="${act?3:2}" fill="${col}" fill-opacity="${act?1:.55}"/>${act?`<text x="${xs(o.w)}" y="${ys(o.v)-7}" font-size="8.5" text-anchor="middle" fill="#6e6450" font-family="monospace">${o.v}</text>`:""}`).join("");
+  });
+  const wl=[1,2,3,4,5].map(w=>`<text x="${xs(w)}" y="52" font-size="8" text-anchor="middle" fill="#b0a488" font-family="monospace">S${w}</text>`).join("");
+  return `<svg viewBox="0 0 254 56" width="248" height="55" xmlns="http://www.w3.org/2000/svg">${svg}${wl}</svg>`;
 }
 function renderProg(){
   const el=document.getElementById("progtables");
-  let html=`<p class="pnote">Cargas e gráficos da academia ativa: <b style="color:var(--acc)">${gyms[gym]}</b>. O gráfico acompanha o slot do exercício — se você trocou via ⇄, a linha segue valendo para o substituto. Troque de academia na aba Treino.</p>`;
+  let gh=`<div class="gyms"><span class="gl">Cargas de:</span>`;
+  gyms.forEach((g,i)=>{gh+=`<span class="gchip${i===gym?" on":""}" data-pg="${i}">${g}</span>`});
+  gh+=`</div>`;
+  let leg="";
+  if(gyms.length>1){
+    leg=`<p class="pleg">Gráfico: <span style="color:#e85d04;font-weight:700">━ ${gyms[gym]}</span>`;
+    gyms.forEach((g,i)=>{if(i!==gym)leg+=` · <span style="color:${GCOLORS[i%GCOLORS.length]}">━ ${g}</span>`});
+    leg+=`</p>`;
+  }
+  let html=gh+leg+`<p class="pnote">Edite a carga direto na coluna kg — ela grava na academia selecionada acima e alimenta o gráfico. A linha do gráfico acompanha o slot do exercício, inclusive trocas via ⇄.</p>`;
   DAYS.forEach(d=>{
     if(d.off)return;
     html+=`<div class="pday"><h4>Treino ${d.d} · ${d.title} <em>${d.em}</em></h4>
@@ -921,20 +954,26 @@ function renderProg(){
       html+=`<tr>
         <td>${nm.name}${nm.swapped?' <span style="color:var(--acc);font-size:9.5px">⇄</span>':''}</td>
         <td class="ld">${ex.reps}</td>
-        <td class="ld">${saved?saved+" kg":"calibrar"}</td>
+        <td><input inputmode="decimal" placeholder="kg" value="${esc(saved)}" data-plk="${loadKey(d.id,ei)}"></td>
         <td class="inc">+${String(ex.inc).replace(".",",")} kg</td>
       </tr>`;
-      const vals=[];
-      for(let w=1;w<=5;w++){
-        const v=parseFloat(store.get(`w${w}_`+loadKey(d.id,ei),""));
-        if(!isNaN(v))vals.push({w:w,v:v});
-      }
-      if(vals.length>=1)html+=`<tr><td colspan="4" class="phist">${spark(vals)}</td></tr>`;
+      const series=gymSeries(d.id,ei);
+      if(series.length)html+=`<tr><td colspan="4" class="phist">${spark(series)}</td></tr>`;
     });
     html+=`</table></div>`;
   });
-  html+=`<p class="pnote">*Aplicado quando o teto do range é batido em todas as séries por 2 sessões seguidas (regra R1). A coluna Carga S1 lê automaticamente o que você digitou na aba Treino. Meta realista do bloco: 1 a 2 incrementos por exercício nos compostos, e domínio total de execução nos isoladores. Progresso em isolador de ponto falho é medido em qualidade de contração e repetições, não só em kg.</p>`;
+  html+=`<p class="pnote">*Aplicado quando o teto do range é batido em todas as séries por 2 sessões seguidas (regra R1). Meta realista do bloco: 1 a 2 incrementos por exercício nos compostos, e domínio total de execução nos isoladores. Progresso em isolador de ponto falho é medido em qualidade de contração e repetições, não só em kg.</p>`;
   el.innerHTML=html;
+  el.querySelectorAll(".gchip[data-pg]").forEach(c=>{
+    c.onclick=()=>{gym=parseInt(c.dataset.pg);store.set("gym",gym);renderProg();};
+  });
+  el.querySelectorAll("input[data-plk]").forEach(inp=>{
+    inp.onchange=()=>{
+      store.set(inp.dataset.plk,inp.value.trim());
+      store.set("w"+week+"_"+inp.dataset.plk,inp.value.trim());
+      renderProg();
+    };
+  });
 }
 
 function renderAll(){renderNav();if(view==="treino"){renderWeeks();renderGyms();renderDays();renderSession();}if(view==="progressao"){renderProg();}}
