@@ -178,6 +178,14 @@ h1 span{color:var(--acc)}
 .progline.hold{color:var(--dim)}
 .iobtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 30px}
 .iobtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer;color:var(--txt)}
+.gyms{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.gyms .gl{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.gchip{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:16px;padding:6px 14px;cursor:pointer;color:var(--dim);background:var(--panel);user-select:none}
+.gchip.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.gchip.add{border-style:dashed}
+.obsrow{padding:0 16px 12px}
+.obsrow input{width:100%;background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:8px 10px;font-family:'Barlow',sans-serif;font-size:12.5px;color:var(--txt);outline:none}
+.obsrow input::placeholder{color:var(--dim);font-size:11.5px}
 
 /* ---------- CARDIO / INFO ---------- */
 .cardio{
@@ -277,6 +285,7 @@ footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--txt);font-fam
 <div id="view-treino">
   <div class="weeks" id="weeks"></div>
   <div class="wkbanner" id="wkbanner"></div>
+  <div class="gyms" id="gyms"></div>
   <div class="days" id="days"></div>
   <div id="session"></div>
 
@@ -581,10 +590,20 @@ function progVerdict(d,ei,ex,savedLoad){
 
 const effSets=(base)=>week===5?Math.max(2,Math.round(base*WEEKS[5].mult)):base;
 const setKey=(d,e,s)=>`w${week}_${d}_e${e}_s${s}`;
-const loadKey=(d,e)=>`load_${d}_e${e}`;
+/* Academias: cargas variam por equipamento. Cada academia guarda o próprio conjunto de cargas.
+   Reps, RPE, checks e histórico de sessões são compartilhados (o corpo é o mesmo). */
+let gyms;try{gyms=JSON.parse(store.get("gyms",'["Bodytech"]'))}catch(e){gyms=["Bodytech"]}
+["Bodytech","Estação Saúde","Selfit","Smart Fit"].forEach(g=>{if(gyms.indexOf(g)<0)gyms.push(g)});
+store.set("gyms",JSON.stringify(gyms));
+let gym=parseInt(store.get("gym","0"));
+if(!(gym>=0&&gym<gyms.length))gym=0;
+const gp=()=>gym===0?"":`g${gym}_`;
+const loadKey=(d,e)=>gp()+`load_${d}_e${e}`;
 const swapKey=(d,e)=>`swap_${d}_e${e}`;
 const repKey=(d,e,s)=>`rep_w${week}_${d}_e${e}_s${s}`;
 const rpeKey=(d,e,s)=>`rpe_w${week}_${d}_e${e}_s${s}`;
+const obsKey=(d,e)=>`obs_w${week}_${d}_e${e}`;
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const readyKey=(d)=>`ready_w${week}_${d}`;
 const dropCalc=(l)=>{const r=x=>Math.max(1,Math.round(x*2)/2);return `${l} → ${r(l*0.75)} → ${r(l*0.5625)} kg`};
 
@@ -610,7 +629,7 @@ function readinessHtml(d){
 
 function buildLog(d){
   const wk=WEEKS[week];
-  let out=`LOG Treino ${d.d} — ${d.title} ${d.em} · Semana ${week} (${wk.label}) · ${new Date().toLocaleDateString("pt-BR")}\n`;
+  let out=`LOG Treino ${d.d} — ${d.title} ${d.em} · Semana ${week} (${wk.label}) · ${new Date().toLocaleDateString("pt-BR")} · Academia: ${gyms[gym]}\n`;
   const rd=store.get(readyKey(d.id),"");
   if(rd){
     const p=rd.split(",").map(Number);
@@ -628,6 +647,8 @@ function buildLog(d){
       sets.push(r?`${r}${rp?"@"+rp:""}`:(ck?"✓":"-"));
     }
     out+=`${String(ei+1).padStart(2,"0")} ${nm.name}${nm.swapped?" (troca)":""} — ${ld?ld+" kg":"s/ carga"} — ${sets.join(" | ")}\n`;
+    const ob=store.get(obsKey(d.id,ei),"");
+    if(ob)out+=`   obs: ${ob}\n`;
   });
   const flags=[];let n9=0;
   d.ex.forEach((ex,ei)=>{
@@ -673,6 +694,23 @@ function isDone(w,d){return store.get(doneKey(w,d.id),"")!==""||progressForW(w,d
 function doneCount(w){return DAYS.filter(d=>isDone(w,d)).length;}
 function totalDone(){let t=0;for(let w=1;w<=5;w++)t+=doneCount(w);return t;}
 
+function renderGyms(){
+  const el=document.getElementById("gyms");
+  let hh=`<span class="gl">Academia:</span>`;
+  gyms.forEach((g,i)=>{hh+=`<span class="gchip${i===gym?" on":""}" data-g="${i}">${g}</span>`});
+  hh+=`<span class="gchip add" id="gadd">+ academia</span>`;
+  el.innerHTML=hh;
+  el.querySelectorAll(".gchip[data-g]").forEach(c=>{
+    c.onclick=()=>{gym=parseInt(c.dataset.g);store.set("gym",gym);renderAll()};
+  });
+  document.getElementById("gadd").onclick=()=>{
+    const n=prompt("Nome da academia (ex.: hotel, academia da viagem):");
+    if(!n||!n.trim())return;
+    gyms.push(n.trim());store.set("gyms",JSON.stringify(gyms));
+    gym=gyms.length-1;store.set("gym",gym);renderAll();
+  };
+}
+
 /* ================= NAV ================= */
 function renderNav(){
   document.querySelectorAll(".nv").forEach(b=>{
@@ -704,6 +742,7 @@ function renderWeeks(){
        <span>TÉCNICAS: <b style="color:${wk.tech?'var(--acc)':'var(--dim)'}">${wk.tech?'FINISHER LIBERADO':'BLOQUEADAS'}</b></span>
        <span>CARDIO: <b style="color:var(--pf1)">${wk.cardio}</b></span>
        <span>BLOCO: <b style="color:var(--ok)">${totalDone()}/30 sessões feitas</b></span>
+       <span>CARGAS: <b style="color:var(--acc)">${gyms[gym]}</b></span>
      </div>`;
 }
 
@@ -798,6 +837,7 @@ function renderSession(){
       ${progVerdict(d,ei,ex,savedLoad)}
       <div class="setrow">${feed}${boxes}</div>
       <div class="loggrid">${logs}</div>
+      <div class="obsrow"><input placeholder="observação do exercício (opcional)" value="${esc(store.get(obsKey(d.id,ei),""))}" data-obk="${obsKey(d.id,ei)}"></div>
     </div>`;
   });
 
@@ -817,6 +857,9 @@ function renderSession(){
   });
   el.querySelectorAll("input[data-sk]").forEach(inp=>{
     inp.onchange=()=>store.set(inp.dataset.sk,inp.value.trim());
+  });
+  el.querySelectorAll("input[data-obk]").forEach(inp=>{
+    inp.onchange=()=>store.set(inp.dataset.obk,inp.value.trim());
   });
   el.querySelectorAll(".rchip").forEach(c=>{
     c.onclick=()=>{
@@ -854,9 +897,19 @@ function renderSession(){
 }
 
 /* ================= PROGRESSÃO ================= */
+function spark(vals){
+  if(!vals.length)return "";
+  const xs=w=>16+(w-1)*57;
+  const vmin=Math.min(...vals.map(o=>o.v)),vmax=Math.max(...vals.map(o=>o.v));
+  const ys=v=>vmax===vmin?26:(40-((v-vmin)/(vmax-vmin))*24);
+  const pts=vals.map(o=>`${xs(o.w)},${ys(o.v)}`).join(" ");
+  const dots=vals.map(o=>`<circle cx="${xs(o.w)}" cy="${ys(o.v)}" r="3" fill="#e85d04"/><text x="${xs(o.w)}" y="${ys(o.v)-7}" font-size="8.5" text-anchor="middle" fill="#6e6450" font-family="monospace">${o.v}</text>`).join("");
+  const wl=vals.map(o=>`<text x="${xs(o.w)}" y="52" font-size="8" text-anchor="middle" fill="#b0a488" font-family="monospace">S${o.w}</text>`).join("");
+  return `<svg viewBox="0 0 254 56" width="248" height="55" xmlns="http://www.w3.org/2000/svg">${vals.length>1?`<polyline points="${pts}" fill="none" stroke="#e85d04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`:""}${dots}${wl}</svg>`;
+}
 function renderProg(){
   const el=document.getElementById("progtables");
-  let html="";
+  let html=`<p class="pnote">Cargas e gráficos da academia ativa: <b style="color:var(--acc)">${gyms[gym]}</b>. O gráfico acompanha o slot do exercício — se você trocou via ⇄, a linha segue valendo para o substituto. Troque de academia na aba Treino.</p>`;
   DAYS.forEach(d=>{
     if(d.off)return;
     html+=`<div class="pday"><h4>Treino ${d.d} · ${d.title} <em>${d.em}</em></h4>
@@ -871,12 +924,12 @@ function renderProg(){
         <td class="ld">${saved?saved+" kg":"calibrar"}</td>
         <td class="inc">+${String(ex.inc).replace(".",",")} kg</td>
       </tr>`;
-      const hist=[];
+      const vals=[];
       for(let w=1;w<=5;w++){
-        const v=store.get(`w${w}_`+loadKey(d.id,ei),"");
-        if(v)hist.push(`S${w} ${v}kg`);
+        const v=parseFloat(store.get(`w${w}_`+loadKey(d.id,ei),""));
+        if(!isNaN(v))vals.push({w:w,v:v});
       }
-      if(hist.length>=2)html+=`<tr><td colspan="4" class="phist">Progressão: ${hist.join(" → ")}</td></tr>`;
+      if(vals.length>=1)html+=`<tr><td colspan="4" class="phist">${spark(vals)}</td></tr>`;
     });
     html+=`</table></div>`;
   });
@@ -884,7 +937,7 @@ function renderProg(){
   el.innerHTML=html;
 }
 
-function renderAll(){renderNav();if(view==="treino"){renderWeeks();renderDays();renderSession();}if(view==="progressao"){renderProg();}}
+function renderAll(){renderNav();if(view==="treino"){renderWeeks();renderGyms();renderDays();renderSession();}if(view==="progressao"){renderProg();}}
 
 /* ================= TIMER ================= */
 let tInt=null;
