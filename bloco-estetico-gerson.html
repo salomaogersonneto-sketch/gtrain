@@ -170,6 +170,13 @@ h1 span{color:var(--acc)}
 .rverdict.y{background:rgba(177,118,7,.12);color:#8f5f05}
 .rverdict.r{background:rgba(217,72,20,.12);color:#b23a10}
 .phist{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);padding:2px 8px 7px !important;line-height:1.5}
+.warm{border:1px dashed var(--line);background:var(--panel);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--dim);line-height:1.55}
+.warm b{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--pf1);text-transform:uppercase}
+.progline{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:8px 16px;border-top:1px dashed var(--line);line-height:1.5}
+.progline.up{color:#1d7a41;font-weight:700;background:rgba(46,158,87,.07)}
+.progline.hold{color:var(--dim)}
+.iobtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 30px}
+.iobtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer;color:var(--txt)}
 
 /* ---------- CARDIO / INFO ---------- */
 .cardio{
@@ -416,6 +423,13 @@ footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--txt);font-fam
     <h4>Contra você mesmo <span>Leia na dúvida</span></h4>
     <p>Seus dois padrões documentados: adicionar volume além do prescrito ("teimosia") e trocar de programa no meio do bloco. Quando vier a coceira de adicionar série, exercício ou técnica: a resposta já foi dada no dia em que o bloco foi desenhado, com a cabeça fria. Executar o combinado É o avançado. 5 semanas, depois conversamos.</p>
   </div>
+
+  <h3 class="sec" style="margin-top:26px">Backup dos <span>dados</span></h3>
+  <p class="pnote">Cargas, logs e checks vivem só neste aparelho. Uma vez por semana (domingo), toque em Exportar e cole o texto numa nota do iPhone. Se trocar de aparelho ou o Safari limpar os dados, Importar restaura tudo.</p>
+  <div class="iobtns">
+    <button class="iobtn" id="expbtn">⬆ Exportar backup</button>
+    <button class="iobtn" id="impbtn">⬇ Importar backup</button>
+  </div>
 </div>
 
 <footer>
@@ -450,6 +464,7 @@ const WEEKS = {
 const DAYS = [
  {id:"seg",d:"SEG",g:"Peito sup",title:"Peito Superior",em:"+ Delt Lateral",foco:"PF3 · PF2",
   cardio:{t:"ZONA 2",p:"<b>20 min esteira inclinada</b> pós-treino · FC 130–140 bpm · conversa possível, mas com esforço."},
+  warm:"Rotação externa na polia leve 2×15 · círculos de braço 20 p/ trás · 10 flexões lentas no banco. Depois, os 2 feeders do chest press fecham o aquecimento.",
   ex:[
    {n:"Chest Press Inclinado Máquina",tag:["PF3","COMPOSTO"],load:"92.5",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Composto principal do bloco para clavicular. Escápulas travadas, desce controlado até alongar.",alts:["Supino Inclinado no Smith","Supino Inclinado c/ Barra"]},
    {n:"Supino Inclinado c/ Halteres",tag:["PF3"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Banco a 30°. Halteres descem abertos até alongamento total do peitoral superior.",alts:["Chest Press Inclinado (pegada neutra)","Supino Inclinado no Smith"]},
@@ -460,6 +475,7 @@ const DAYS = [
   ]},
  {id:"ter",d:"TER",g:"Costas esp",title:"Costas Espessura",em:"+ Posterior / Trapézio",foco:"PF1",
   cardio:{t:"HIIT",p:"<b>12 min bike</b> pós-treino · 8 tiros de 20s forte / 40s leve · aquecer 2 min antes."},
+  warm:"Retração escapular na polia 2×15 · facepull bem leve 1×20 · alongamento dinâmico de lat no suporte 2×20s. Depois, os 2 feeders da remada.",
   ex:[
    {n:"Remada Máquina Fechada",tag:["PF1","COMPOSTO"],load:"95",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Peito apoiado, puxa com cotovelo rente ao corpo, segura 1s com escápulas retraídas.",alts:["Remada Curvada c/ Barra","Remada T c/ Apoio de Peito"]},
    {n:"Remada Baixa Polia (pegada neutra)",tag:["PF1"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Tronco fixo. O movimento termina quando as escápulas fecham por completo.",alts:["Remada Máquina Pegada Neutra","Remada Unilateral c/ Halter"]},
@@ -470,6 +486,7 @@ const DAYS = [
   ]},
  {id:"qua",d:"QUA",g:"Perna",title:"Perna Completa",em:"Sessão principal",foco:"QUAD · POST · PANT",
   cardio:{t:"OFF",p:"<b>Sem cardio hoje.</b> Opcional: caminhada leve de 10 min para circulação. A sessão já é o estressor do dia."},
+  warm:"5 min de bike leve · agachamento livre com peso do corpo 2×10 profundo · mobilidade de tornozelo na parede 2×8 por perna. Depois, os 2 feeders do leg press.",
   ex:[
    {n:"Leg Press 45°",tag:["COMPOSTO"],load:"300",inc:5,feed:2,sets:3,reps:"6–8",rest:150,cue:"Amplitude total sem retroversão de pélvis. Sessão principal de perna: cada série vale.",alts:["Agachamento Pêndulo","Leg Press Horizontal"]},
    {n:"Hack Squat",tag:["COMPOSTO"],load:"90",inc:5,feed:0,sets:3,reps:"8–10",rest:120,cue:"Carga provisória: confirmar em RPE 8 antes de estabelecer. Desce fundo, joelho acompanha a ponta do pé.",alts:["Agachamento no Smith","Leg Press 45° (pés baixos)"]},
@@ -480,6 +497,7 @@ const DAYS = [
   ]},
  {id:"qui",d:"QUI",g:"Ombro",title:"Delt Lateral",em:"+ Tríceps + Quad",foco:"PF2 · QUAD",
   cardio:{t:"ZONA 2",p:"<b>25 min esteira ou escada</b> pós-treino · FC 130–140 bpm."},
+  warm:"Rotação externa na polia 2×15 · elevação lateral SEM carga 1×20 lenta · círculos de braço. Depois, os 2 feeders do desenvolvimento.",
   ex:[
    {n:"Desenvolvimento Militar Sentado",tag:["COMPOSTO"],load:"55",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Único press do dia. Desce até a linha da orelha, sobe sem hiperextender lombar.",alts:["Desenvolvimento Máquina","Desenvolvimento c/ Halteres"]},
    {n:"Elevação Lateral Máquina",tag:["PF2"],load:"40",inc:2.5,feed:0,sets:4,reps:"10–12",rest:60,cue:"Range um pouco mais pesado que na segunda. Controle total na descida.",alts:["Elevação Lateral Halteres Sentado","Elevação Lateral na Polia"]},
@@ -491,6 +509,7 @@ const DAYS = [
   ]},
  {id:"sex",d:"SEX",g:"Costas larg",title:"Costas Largura",em:"+ Bíceps",foco:"PF1 · LATS",
   cardio:{t:"HIIT",p:"<b>15 min bike ou remo</b> pós-treino · 10 tiros de 20s forte / 40s leve."},
+  warm:"Puxada bem leve 1×20 · retração escapular na barra 2×10 · alongamento dinâmico de lat. Depois, os 2 feeders da puxada alta.",
   ex:[
    {n:"Puxada Alta Máquina",tag:["COMPOSTO","LATS"],load:"95",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Puxa com o cotovelo em direção ao bolso. Tronco levemente inclinado, sem embalo.",alts:["Puxada na Polia Pegada Aberta","Barra Fixa Assistida (Graviton)"]},
    {n:"Puxada Supinada Fechada",tag:["LATS"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Pegada supinada na largura dos ombros. Alonga completo no topo.",alts:["Puxada Neutra Fechada (triângulo)","Barra Fixa Supinada Assistida"]},
@@ -501,6 +520,7 @@ const DAYS = [
   ]},
  {id:"sab",d:"SÁB",g:"Pump",title:"Pump Metabólico",em:"Peito Sup + Delts + Braços",foco:"PF3 · PF2",
   cardio:{t:"ZONA 2",p:"<b>25–30 min</b> pós-treino · FC 130–140 bpm · maior sessão aeróbica da semana."},
+  warm:"5 min esteira leve · rotação externa na polia 2×12 · 10 flexões lentas. Sessão de pump: cargas leves, aquecimento curto resolve.",
   ex:[
    {n:"Chest Press Inclinado Máquina (backoff)",tag:["PF3"],load:"75",inc:2.5,feed:0,sets:3,reps:"10–12",rest:90,cue:"~20% abaixo da carga de segunda. Foco em contração, não em carga. Segunda frequência do peito superior.",alts:["Supino Inclinado Halteres (leve)","Supino Inclinado Smith (leve)"]},
    {n:"Crossover Polia Baixa (baixo → alto)",tag:["PF3"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Mesma execução de segunda. Pico de 1s.",alts:["Crucifixo Inclinado c/ Halteres","Crossover Unilateral Polia Baixa"]},
@@ -524,6 +544,41 @@ let view=store.get("view","treino");
 if(!(week>=1&&week<=5))week=1;
 if(!(dayIdx>=0&&dayIdx<7))dayIdx=0;
 if(!["treino","tecnicas","progressao","coach"].includes(view))view="treino";
+
+/* Calendário automático: bloco inicia 13/07/2026 (segunda). Ao abrir o app num novo dia,
+   seleciona sozinho a semana e o dia corretos. Navegação manual continua livre. */
+const START=new Date(2026,6,13);
+(function autoCal(){
+  const now=new Date();
+  if(store.get("autoday","")===now.toDateString())return;
+  store.set("autoday",now.toDateString());
+  const days=Math.floor((now-START)/86400000);
+  if(days<0)return;
+  week=Math.min(5,Math.floor(days/7)+1);
+  dayIdx=({1:0,2:1,3:2,4:3,5:4,6:5,0:6})[now.getDay()];
+  store.set("week",week);store.set("day",dayIdx);
+})();
+
+/* Motor de progressão: lê os logs de reps das semanas anteriores e aplica a regra R1 sozinho. */
+function repCeil(ex){const m=ex.reps.match(/(\d+)\s*[–-]\s*(\d+)/);return m?parseInt(m[2]):null}
+function weekHitCeil(w,did,ei,ex){
+  const c=repCeil(ex);if(!c)return false;
+  for(let s=0;s<ex.sets;s++){
+    const r=parseInt(store.get(`rep_w${w}_${did}_e${ei}_s${s}`,""));
+    if(isNaN(r)||r<c)return false;
+  }
+  return true;
+}
+function progVerdict(d,ei,ex,savedLoad){
+  if(week<2||week===5)return "";
+  const h1=weekHitCeil(week-1,d.id,ei,ex);
+  const h2=week>=3?weekHitCeil(week-2,d.id,ei,ex):false;
+  const inc=ex.inc||2.5;
+  const nl=parseFloat(savedLoad)?(Math.round((parseFloat(savedLoad)+inc)*2)/2):null;
+  if(week>=3&&h1&&h2)return `<div class="progline up">▲ AUTORIZADO: suba +${String(inc).replace(".",",")} kg${nl?` (nova carga: ${nl} kg)`:""} e volte ao piso do range.</div>`;
+  if(h1)return `<div class="progline hold">● Teto do range batido na S${week-1}. Repita no teto esta semana para liberar o aumento.</div>`;
+  return "";
+}
 
 const effSets=(base)=>week===5?Math.max(2,Math.round(base*WEEKS[5].mult)):base;
 const setKey=(d,e,s)=>`w${week}_${d}_e${e}_s${s}`;
@@ -575,6 +630,19 @@ function buildLog(d){
     }
     out+=`${String(ei+1).padStart(2,"0")} ${nm.name}${nm.swapped?" (troca)":""} — ${ld?ld+" kg":"s/ carga"} — ${sets.join(" | ")}\n`;
   });
+  const flags=[];let n9=0;
+  d.ex.forEach((ex,ei)=>{
+    const n=effSets(ex.sets);let first=null,last=null;
+    for(let s=0;s<n;s++){
+      const rp=parseFloat(store.get(rpeKey(d.id,ei,s),""));
+      if(!isNaN(rp)&&rp>=9)n9++;
+      const r=parseInt(store.get(repKey(d.id,ei,s),""));
+      if(!isNaN(r)){if(first===null)first=r;last=r;}
+    }
+    if(first!==null&&last!==null&&first-last>=3)flags.push(`Queda de ${first-last} reps em "${exName(d,ei).name}" → +30s de descanso nesse exercício na próxima.`);
+  });
+  if(n9>2)flags.push(`${n9} séries a RPE 9+ (teto do bloco: 2) → reduzir 5% a carga dos exercícios violados na próxima sessão.`);
+  out+=`\nAUDITORIA AUTOMÁTICA:\n${flags.length?flags.map(f=>"• "+f).join("\n"):"• Sem violações detectadas. Sessão dentro do protocolo."}\n`;
   out+=`\nCardio: ${d.cardio.t}${d.cardio.t==="OFF"?"":" — [min / FC média]"}\nObs: `;
   return out;
 }
@@ -665,7 +733,8 @@ function renderSession(){
       <span class="foco">${d.foco} · ${wk.rpe}</span>
     </div>
     <div class="bigbar"><i style="width:${dayProgress(dayIdx)}%"></i></div>
-    ${readinessHtml(d)}`;
+    ${readinessHtml(d)}
+    <div class="warm"><b>Aquecimento · 5 min</b><br>${d.warm}</div>`;
 
   d.ex.forEach((ex,ei)=>{
     const n=effSets(ex.sets);
@@ -710,6 +779,7 @@ function renderSession(){
         <div class="cell"><span class="lb">Carga kg</span><input inputmode="decimal" placeholder="calibrar" value="${savedLoad}" data-lk="${loadKey(d.id,ei)}"></div>
         <div class="cell"><span class="lb">Descanso</span><span class="vl rest-chip" data-rest="${ex.rest}">${ex.rest}s ⏱</span></div>
       </div>
+      ${progVerdict(d,ei,ex,savedLoad)}
       <div class="setrow">${feed}${boxes}</div>
       <div class="loggrid">${logs}</div>
     </div>`;
@@ -817,6 +887,28 @@ function startTimer(sec){
   },1000);
 }
 document.getElementById("timerX").onclick=()=>{clearInterval(tInt);document.getElementById("timer").classList.remove("show")};
+
+/* ================= BACKUP ================= */
+document.getElementById("expbtn").onclick=()=>{
+  const data={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(K)===0)data[k]=localStorage.getItem(k);}
+  const txt=JSON.stringify(data);
+  const b=document.getElementById("expbtn");
+  const done=()=>{b.textContent="COPIADO ✓ — cole numa nota";setTimeout(()=>b.textContent="⬆ Exportar backup",3000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{fallbackCopy(txt);done();});}
+  else{fallbackCopy(txt);done();}
+};
+document.getElementById("impbtn").onclick=()=>{
+  const txt=prompt("Cole aqui o backup exportado:");
+  if(!txt)return;
+  try{
+    const data=JSON.parse(txt);
+    Object.keys(data).forEach(k=>{if(k.indexOf(K)===0)localStorage.setItem(k,data[k]);});
+    alert("Backup restaurado.");
+    week=parseInt(store.get("week","1"));dayIdx=parseInt(store.get("day","0"));
+    renderAll();
+  }catch(e){alert("Backup inválido. Confira se colou o texto completo.");}
+};
 
 renderAll();
 </script>
