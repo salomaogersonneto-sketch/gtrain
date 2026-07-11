@@ -153,6 +153,23 @@ h1 span{color:var(--acc)}
 }
 .setbox.ck{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
 .setbox:active{transform:scale(.92)}
+.loggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;padding:0 16px 12px}
+.logcell{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim)}
+.logcell input{width:28px;background:none;border:none;border-bottom:1.5px dashed var(--dim);color:var(--txt);font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;text-align:center;outline:none}
+.copybtn{width:100%;background:var(--txt);color:var(--bg);border:none;border-radius:8px;padding:13px;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;margin:2px 0 12px}
+.copybtn.ok{background:var(--ok)}
+.dropcalc{color:var(--acc);font-weight:600}
+.ready{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(36,31,22,.05)}
+.ready .rt{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.ready .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ready .rl{font-size:12px;width:70px;font-weight:600}
+.rchip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;border:1px solid var(--line);border-radius:14px;padding:5px 12px;cursor:pointer;color:var(--dim);background:var(--bg);user-select:none}
+.rchip.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.rverdict{margin-top:8px;font-size:12.5px;line-height:1.45;border-radius:6px;padding:9px 11px;font-weight:600}
+.rverdict.g{background:rgba(46,158,87,.12);color:#1d7a41}
+.rverdict.y{background:rgba(177,118,7,.12);color:#8f5f05}
+.rverdict.r{background:rgba(217,72,20,.12);color:#b23a10}
+.phist{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);padding:2px 8px 7px !important;line-height:1.5}
 
 /* ---------- CARDIO / INFO ---------- */
 .cardio{
@@ -464,6 +481,60 @@ const effSets=(base)=>week===5?Math.max(2,Math.round(base*WEEKS[5].mult)):base;
 const setKey=(d,e,s)=>`w${week}_${d}_e${e}_s${s}`;
 const loadKey=(d,e)=>`load_${d}_e${e}`;
 const swapKey=(d,e)=>`swap_${d}_e${e}`;
+const repKey=(d,e,s)=>`rep_w${week}_${d}_e${e}_s${s}`;
+const rpeKey=(d,e,s)=>`rpe_w${week}_${d}_e${e}_s${s}`;
+const readyKey=(d)=>`ready_w${week}_${d}`;
+const dropCalc=(l)=>{const r=x=>Math.max(1,Math.round(x*2)/2);return `${l} → ${r(l*0.75)} → ${r(l*0.5625)} kg`};
+
+function readinessHtml(d){
+  const saved=store.get(readyKey(d.id),"");
+  const p=saved?saved.split(",").map(Number):[-1,-1,-1];
+  const rows=[["Sono",["Ruim","Médio","Bom"]],["Estresse",["Alto","Médio","Baixo"]],["Energia",["Ruim","Média","Boa"]]];
+  let h=`<div class="ready"><div class="rt">Check-in de prontidão · 30s antes de começar</div>`;
+  rows.forEach((r,ri)=>{
+    h+=`<div class="rrow"><span class="rl">${r[0]}</span>`;
+    r[1].forEach((lbl,vi)=>{h+=`<span class="rchip${p[ri]===vi?" on":""}" data-ri="${ri}" data-vi="${vi}">${lbl}</span>`});
+    h+=`</div>`;
+  });
+  if(p.every(x=>x>=0)){
+    const sc=p[0]+p[1]+p[2];
+    if(sc>=5)h+=`<div class="rverdict g">Prontidão alta. Sessão normal: segue o alvo da semana (${WEEKS[week].rpe}).</div>`;
+    else if(sc>=3)h+=`<div class="rverdict y">Prontidão média. Teto RPE 8 hoje, nenhuma série a 9. Se as repetições caírem na 2ª série, corta a última série dos isoladores.</div>`;
+    else h+=`<div class="rverdict r">Dia de gestão. Alvo RPE 7, sem técnica, HIIT vira Zona 2 leve ou sai. Sessão a 80% bem feita vale mais que sessão lixo a 100%.</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function buildLog(d){
+  const wk=WEEKS[week];
+  let out=`LOG ${d.d} — ${d.title} ${d.em} · Semana ${week} (${wk.label}) · ${new Date().toLocaleDateString("pt-BR")}\n`;
+  const rd=store.get(readyKey(d.id),"");
+  if(rd){
+    const p=rd.split(",").map(Number);
+    const l1=["ruim","médio","bom"],l2=["alto","médio","baixo"],l3=["ruim","média","boa"];
+    out+=`Prontidão: sono ${l1[p[0]]??"-"} · estresse ${l2[p[1]]??"-"} · energia ${l3[p[2]]??"-"}\n`;
+  }
+  out+="\n";
+  d.ex.forEach((ex,ei)=>{
+    const nm=exName(d,ei);const n=effSets(ex.sets);
+    const ld=store.get(loadKey(d.id,ei),ex.load);
+    const sets=[];
+    for(let s=0;s<n;s++){
+      const r=store.get(repKey(d.id,ei,s),"");const rp=store.get(rpeKey(d.id,ei,s),"");
+      const ck=store.get(setKey(d.id,ei,s),"")==="1";
+      sets.push(r?`${r}${rp?"@"+rp:""}`:(ck?"✓":"-"));
+    }
+    out+=`${String(ei+1).padStart(2,"0")} ${nm.name}${nm.swapped?" (troca)":""} — ${ld?ld+" kg":"s/ carga"} — ${sets.join(" | ")}\n`;
+  });
+  out+=`\nCardio: ${d.cardio.t}${d.cardio.t==="OFF"?"":" — [min / FC média]"}\nObs: `;
+  return out;
+}
+
+function fallbackCopy(t){
+  const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);
+}
 
 function exName(d,ei){
   const ex=d.ex[ei];
@@ -544,7 +615,8 @@ function renderSession(){
       <h2>${d.title} <em>${d.em}</em></h2>
       <span class="foco">${d.foco} · ${wk.rpe}</span>
     </div>
-    <div class="bigbar"><i style="width:${dayProgress(dayIdx)}%"></i></div>`;
+    <div class="bigbar"><i style="width:${dayProgress(dayIdx)}%"></i></div>
+    ${readinessHtml(d)}`;
 
   d.ex.forEach((ex,ei)=>{
     const n=effSets(ex.sets);
@@ -565,6 +637,11 @@ function renderSession(){
     }
     const deload=week===5&&n<ex.sets?` <span style="color:var(--pf1);font-size:9px">(deload)</span>`:"";
     const swapNote=nm.swapped?`<span class="swapped">⇄ substituindo: ${nm.orig}</span>`:"";
+    let logs="";
+    for(let s=0;s<n;s++){
+      logs+=`<div class="logcell">S${s+1}<input inputmode="numeric" placeholder="r" value="${store.get(repKey(d.id,ei,s),"")}" data-sk="${repKey(d.id,ei,s)}">@<input inputmode="decimal" placeholder="rpe" value="${store.get(rpeKey(d.id,ei,s),"")}" data-sk="${rpeKey(d.id,ei,s)}"></div>`;
+    }
+    const dropLine=(ex.fin&&wk.tech&&ex.fin.indexOf("Dropset")===0&&parseFloat(savedLoad))?` Quedas: ${dropCalc(parseFloat(savedLoad))}.`:"";
     html+=`
     <div class="ex${allCk?' done':''}">
       <div class="ex-top">
@@ -577,7 +654,7 @@ function renderSession(){
         </div>
         ${ex.alts?`<button class="swapbtn" data-d="${d.id}" data-e="${ei}">⇄ trocar</button>`:""}
       </div>
-      <div class="ex-cue">${nm.swapped?"Substituto equivalente: mesmo range e mesma função. Recalibre a carga se necessário.":ex.cue}${ex.fin&&wk.tech?`<br><span style="color:var(--acc);font-weight:600">▸ ${ex.fin} (única técnica da sessão).</span>`:""}</div>
+      <div class="ex-cue">${nm.swapped?"Substituto equivalente: mesmo range e mesma função. Recalibre a carga se necessário.":ex.cue}${ex.fin&&wk.tech?`<br><span class="dropcalc">▸ ${ex.fin} (única técnica da sessão).${dropLine}</span>`:""}</div>
       <div class="ex-grid">
         <div class="cell"><span class="lb">Séries${deload}</span><span class="vl">${n}×</span></div>
         <div class="cell"><span class="lb">Reps</span><span class="vl">${ex.reps}</span></div>
@@ -585,9 +662,11 @@ function renderSession(){
         <div class="cell"><span class="lb">Descanso</span><span class="vl rest-chip" data-rest="${ex.rest}">${ex.rest}s ⏱</span></div>
       </div>
       <div class="setrow">${feed}${boxes}</div>
+      <div class="loggrid">${logs}</div>
     </div>`;
   });
 
+  html+=`<button class="copybtn" id="copylog">Copiar log da sessão</button>`;
   html+=`<div class="cardio"><div class="ic">${d.cardio.t}</div><p>${week===5&&d.cardio.t==="HIIT"?"<b>DELOAD:</b> substituir por Zona 2 leve · 20 min.":d.cardio.p}</p></div>`;
   el.innerHTML=html;
 
@@ -599,8 +678,29 @@ function renderSession(){
     };
   });
   el.querySelectorAll("input[data-lk]").forEach(inp=>{
-    inp.onchange=()=>store.set(inp.dataset.lk,inp.value.trim());
+    inp.onchange=()=>{store.set(inp.dataset.lk,inp.value.trim());store.set("w"+week+"_"+inp.dataset.lk,inp.value.trim());renderSession();};
   });
+  el.querySelectorAll("input[data-sk]").forEach(inp=>{
+    inp.onchange=()=>store.set(inp.dataset.sk,inp.value.trim());
+  });
+  el.querySelectorAll(".rchip").forEach(c=>{
+    c.onclick=()=>{
+      const saved=store.get(readyKey(d.id),"");
+      const p=saved?saved.split(",").map(Number):[-1,-1,-1];
+      p[parseInt(c.dataset.ri)]=parseInt(c.dataset.vi);
+      store.set(readyKey(d.id),p.join(","));
+      renderSession();
+    };
+  });
+  const cb=document.getElementById("copylog");
+  if(cb)cb.onclick=()=>{
+    const txt=buildLog(d);
+    const done=()=>{cb.classList.add("ok");cb.textContent="LOG COPIADO ✓ — cola no chat do coach";
+      setTimeout(()=>{cb.classList.remove("ok");cb.textContent="Copiar log da sessão"},3000);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(()=>{fallbackCopy(txt);done();});
+    }else{fallbackCopy(txt);done();}
+  };
   el.querySelectorAll(".rest-chip").forEach(c=>{
     c.onclick=()=>startTimer(parseInt(c.dataset.rest));
   });
@@ -634,6 +734,12 @@ function renderProg(){
         <td class="ld">${saved?saved+" kg":"calibrar"}</td>
         <td class="inc">+${String(ex.inc).replace(".",",")} kg</td>
       </tr>`;
+      const hist=[];
+      for(let w=1;w<=5;w++){
+        const v=store.get(`w${w}_`+loadKey(d.id,ei),"");
+        if(v)hist.push(`S${w} ${v}kg`);
+      }
+      if(hist.length>=2)html+=`<tr><td colspan="4" class="phist">Progressão: ${hist.join(" → ")}</td></tr>`;
     });
     html+=`</table></div>`;
   });
