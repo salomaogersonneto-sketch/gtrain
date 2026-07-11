@@ -6,27 +6,26 @@
 <title>GERSON · BLOCO ESTÉTICO · 5 SEMANAS</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bloco Estético">
-<meta name="theme-color" content="#0b0a08">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="apple-touch-icon" href="icon-treino.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0a08;
-  --panel:#14110c;
-  --panel2:#1a160f;
-  --line:#2a2418;
-  --txt:#ece5d6;
-  --dim:#8f8570;
-  --acc:#ff6b1a;
-  --acc-soft:rgba(255,107,26,.12);
-  --pf1:#3fd6c5;
-  --pf2:#ffb020;
-  --pf3:#ff5c39;
-  --ok:#59d97c;
-  --danger:#ff4d4d;
+  --bg:#f6f2ea;
+  --panel:#fffdf8;
+  --panel2:#efe9dc;
+  --line:#ddd3bf;
+  --txt:#241f16;
+  --dim:#857a63;
+  --acc:#e85d04;
+  --acc-soft:rgba(232,93,4,.09);
+  --pf1:#0d8f83;
+  --pf2:#b17607;
+  --pf3:#d94814;
+  --ok:#2e9e57;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -36,84 +35,99 @@ body{
   font-family:'Barlow',sans-serif;
   min-height:100vh;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,107,26,.07), transparent),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,93,4,.06), transparent);
 }
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 120px}
 
 /* ---------- HEADER ---------- */
-header{padding:28px 2px 14px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
-h1{font-family:'Anton',sans-serif;font-size:clamp(38px,9vw,64px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;margin-top:6px}
+header{padding:26px 2px 14px;border-bottom:2px solid var(--txt)}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;font-weight:700}
+h1{font-family:'Anton',sans-serif;font-size:clamp(36px,8.5vw,60px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;margin-top:6px}
 h1 span{color:var(--acc)}
 .sub{color:var(--dim);font-size:14px;margin-top:10px;max-width:56ch}
 .pfrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.pf{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;border-radius:3px;letter-spacing:.06em;border:1px solid}
-.pf1{color:var(--pf1);border-color:rgba(63,214,197,.35);background:rgba(63,214,197,.07)}
-.pf2{color:var(--pf2);border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.07)}
-.pf3{color:var(--pf3);border-color:rgba(255,92,57,.35);background:rgba(255,92,57,.07)}
+.pf{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;border-radius:3px;letter-spacing:.06em;border:1px solid;font-weight:500;background:var(--panel)}
+.pf1{color:var(--pf1);border-color:var(--pf1)}
+.pf2{color:var(--pf2);border-color:var(--pf2)}
+.pf3{color:var(--pf3);border-color:var(--pf3)}
+
+/* ---------- VIEW NAV ---------- */
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 6px;position:sticky;top:0;z-index:60;background:var(--bg);padding:10px 0 6px}
+.nv{
+  font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 4px;
+  text-align:center;cursor:pointer;color:var(--dim);transition:all .18s;
+}
+.nv.active{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 
 /* ---------- WEEK SELECTOR ---------- */
-.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:20px 0 10px}
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 10px}
 .wk{
   background:var(--panel);border:1px solid var(--line);border-radius:6px;
   padding:10px 4px 8px;text-align:center;cursor:pointer;transition:all .18s;
-  position:relative;overflow:hidden;
 }
-.wk .n{font-family:'Anton',sans-serif;font-size:24px;line-height:1}
+.wk .n{font-family:'Anton',sans-serif;font-size:24px;line-height:1;color:var(--txt)}
 .wk .l{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.05em;color:var(--dim);text-transform:uppercase;margin-top:4px;display:block}
-.wk.active{border-color:var(--acc);background:var(--acc-soft)}
+.wk.active{border-color:var(--acc);background:var(--acc-soft);box-shadow:inset 0 -3px 0 var(--acc)}
 .wk.active .n{color:var(--acc)}
-.wk.active .l{color:var(--txt)}
 .wkbanner{
-  background:linear-gradient(135deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-left:3px solid var(--acc);
-  border-radius:6px;padding:14px 16px;margin-bottom:18px;
+  background:var(--panel);
+  border:1px solid var(--line);border-left:4px solid var(--acc);
+  border-radius:6px;padding:14px 16px;margin-bottom:16px;
+  box-shadow:0 1px 4px rgba(36,31,22,.05);
 }
 .wkbanner b{color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.wkbanner p{font-size:13.5px;color:var(--txt);margin-top:6px;line-height:1.5}
+.wkbanner p{font-size:13.5px;margin-top:6px;line-height:1.5}
 .wkbanner .meta{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
 .wkbanner .meta span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim)}
 .wkbanner .meta b{font-size:11px}
 
 /* ---------- DAY TABS ---------- */
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:18px;position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:16px}
 .day{
   background:var(--panel);border:1px solid var(--line);border-radius:6px;
   padding:9px 2px;text-align:center;cursor:pointer;transition:all .18s;
 }
-.day .d{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.03em}
+.day .d{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.03em;color:var(--txt)}
 .day .g{font-size:8.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;display:block;margin-top:3px;font-family:'IBM Plex Mono',monospace}
 .day.active{border-color:var(--acc);background:var(--acc-soft)}
 .day.active .d{color:var(--acc)}
-.day.off{opacity:.45;cursor:default}
+.day.off{opacity:.5}
 .day .prog-ring{height:3px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
 .day .prog-ring i{display:block;height:100%;background:var(--ok);width:0%;transition:width .3s}
 
 /* ---------- SESSION ---------- */
-.session-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 2px 14px;flex-wrap:wrap}
-.session-head h2{font-family:'Anton',sans-serif;font-size:clamp(24px,6vw,34px);text-transform:uppercase;line-height:1}
+.session-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 2px 12px;flex-wrap:wrap}
+.session-head h2{font-family:'Anton',sans-serif;font-size:clamp(22px,5.5vw,32px);text-transform:uppercase;line-height:1}
 .session-head h2 em{color:var(--acc);font-style:normal}
 .session-head .foco{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-.bigbar{height:6px;background:var(--panel2);border-radius:3px;margin-bottom:18px;overflow:hidden}
-.bigbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),#ffb020);transition:width .35s}
+.bigbar{height:6px;background:var(--panel2);border-radius:3px;margin-bottom:16px;overflow:hidden}
+.bigbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),#f0932b);transition:width .35s}
 
 /* ---------- EXERCISE CARD ---------- */
 .ex{
   background:var(--panel);border:1px solid var(--line);border-radius:8px;
   margin-bottom:12px;overflow:hidden;transition:border-color .2s;
+  box-shadow:0 1px 4px rgba(36,31,22,.05);
 }
-.ex.done{border-color:rgba(89,217,124,.4)}
+.ex.done{border-color:var(--ok);box-shadow:0 1px 4px rgba(46,158,87,.15)}
 .ex-top{padding:14px 16px 10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .ex-num{font-family:'Anton',sans-serif;font-size:13px;color:var(--dim);min-width:22px;padding-top:2px}
 .ex-name{font-weight:700;font-size:16.5px;line-height:1.25}
+.ex-name .swapped{color:var(--acc);font-size:10.5px;font-family:'IBM Plex Mono',monospace;font-weight:500;display:block;margin-top:2px}
 .ex-tags{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
-.tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:2.5px 7px;border-radius:3px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim)}
-.tag.tpf1{color:var(--pf1);border-color:rgba(63,214,197,.4)}
-.tag.tpf2{color:var(--pf2);border-color:rgba(255,176,32,.4)}
-.tag.tpf3{color:var(--pf3);border-color:rgba(255,92,57,.4)}
-.tag.tfin{color:var(--acc);border-color:rgba(255,107,26,.5);background:var(--acc-soft)}
-.tag.tfin.off{opacity:.35;background:none}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:2.5px 7px;border-radius:3px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim);background:var(--bg)}
+.tag.tpf1{color:var(--pf1);border-color:var(--pf1)}
+.tag.tpf2{color:var(--pf2);border-color:var(--pf2)}
+.tag.tpf3{color:var(--pf3);border-color:var(--pf3)}
+.tag.tfin{color:#fff;border-color:var(--acc);background:var(--acc)}
+.tag.tfin.off{opacity:.4}
+.swapbtn{
+  flex-shrink:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);
+  padding:7px 10px;cursor:pointer;letter-spacing:.03em;
+}
+.swapbtn:active{background:var(--panel2)}
 .ex-cue{font-size:12.5px;color:var(--dim);padding:0 16px 10px 54px;line-height:1.45}
 .ex-grid{
   display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:var(--line);
@@ -123,61 +137,90 @@ h1 span{color:var(--acc)}
 .cell .lb{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:3px}
 .cell .vl{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700}
 .cell input{
-  width:64px;background:none;border:none;border-bottom:1px dashed var(--dim);
+  width:64px;background:none;border:none;border-bottom:1.5px dashed var(--dim);
   color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;
   text-align:center;outline:none;
 }
 .cell input::placeholder{color:var(--dim);font-weight:400;font-size:11px}
 .rest-chip{cursor:pointer;color:var(--acc);text-decoration:underline dotted;text-underline-offset:3px}
 .setrow{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap;align-items:center}
-.setrow .feeders{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim);margin-right:4px;border:1px dashed var(--line);padding:6px 9px;border-radius:4px}
+.setrow .feeders{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--dim);margin-right:4px;border:1px dashed var(--line);padding:6px 9px;border-radius:4px;background:var(--bg)}
 .setbox{
   width:44px;height:40px;border-radius:6px;border:1px solid var(--line);
-  background:var(--panel2);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;
   font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);
   transition:all .15s;user-select:none;
 }
-.setbox.ck{background:rgba(89,217,124,.15);border-color:var(--ok);color:var(--ok);font-weight:700}
+.setbox.ck{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
 .setbox:active{transform:scale(.92)}
 
-/* ---------- CARDIO / INFO CARDS ---------- */
+/* ---------- CARDIO / INFO ---------- */
 .cardio{
-  border:1px solid rgba(63,214,197,.3);background:rgba(63,214,197,.05);
+  border:1px solid var(--pf1);background:rgba(13,143,131,.06);
   border-radius:8px;padding:14px 16px;margin:4px 0 26px;
   display:flex;gap:14px;align-items:center;
 }
-.cardio .ic{font-family:'Anton',sans-serif;font-size:12px;color:var(--pf1);border:1px solid rgba(63,214,197,.4);padding:8px 10px;border-radius:6px;letter-spacing:.05em;white-space:nowrap}
-.cardio p{font-size:13px;line-height:1.45;color:var(--txt)}
+.cardio .ic{font-family:'Anton',sans-serif;font-size:12px;color:#fff;background:var(--pf1);padding:8px 10px;border-radius:6px;letter-spacing:.05em;white-space:nowrap}
+.cardio p{font-size:13px;line-height:1.45}
 .cardio p b{color:var(--pf1)}
-.offcard{
-  border:1px dashed var(--line);border-radius:10px;padding:40px 20px;text-align:center;color:var(--dim);
-}
-.offcard .z{font-family:'Anton',sans-serif;font-size:40px;color:var(--txt);opacity:.5;text-transform:uppercase}
+.offcard{border:1.5px dashed var(--line);border-radius:10px;padding:40px 20px;text-align:center;color:var(--dim);background:var(--panel)}
+.offcard .z{font-family:'Anton',sans-serif;font-size:38px;color:var(--txt);opacity:.55;text-transform:uppercase}
 .offcard p{font-size:13px;margin-top:10px;line-height:1.5}
 
-/* ---------- RULES ---------- */
-.rules{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
-.rules h3{font-family:'Anton',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
-.rules h3 span{color:var(--acc)}
+/* ---------- RULES / SECTIONS ---------- */
+.rules{margin-top:32px;border-top:2px solid var(--txt);padding-top:20px}
+h3.sec{font-family:'Anton',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
+h3.sec span{color:var(--acc)}
 .rule{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.5}
-.rule b{font-family:'IBM Plex Mono',monospace;color:var(--acc);font-size:11px;min-width:30px;padding-top:2px}
+.rule b{font-family:'IBM Plex Mono',monospace;color:var(--acc);font-size:11px;min-width:30px;padding-top:2px;font-weight:700}
 .volgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin-top:14px}
 .vol{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}
 .vol .v{font-family:'Anton',sans-serif;font-size:22px;color:var(--acc)}
 .vol .k{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;display:block;line-height:1.4}
 
+/* ---------- TÉCNICAS ---------- */
+.tec{
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(36,31,22,.05);
+}
+.tec h4{font-family:'Anton',sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.03em}
+.tec h4 span{color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.06em;border:1px solid var(--acc);border-radius:3px;padding:2px 7px;vertical-align:middle;margin-left:8px}
+.tec p{font-size:13.5px;line-height:1.55;margin-top:8px}
+.tec .how{margin-top:10px;background:var(--panel2);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+.tec .how b{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--acc);text-transform:uppercase;display:block;margin-bottom:4px}
+.rpetab{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.rpetab th{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.rpetab td{padding:7px 8px;border-bottom:1px dashed var(--line);line-height:1.4}
+.rpetab td:first-child{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--acc)}
+
+/* ---------- PROGRESSÃO ---------- */
+.wave{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px}
+.wv{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center}
+.wv .s{font-family:'Anton',sans-serif;font-size:16px;color:var(--acc)}
+.wv .t{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;display:block;margin-top:4px;line-height:1.5}
+.pday{margin-bottom:18px}
+.pday h4{font-family:'Anton',sans-serif;font-size:15px;text-transform:uppercase;color:var(--txt);padding:8px 10px;background:var(--panel2);border-radius:6px 6px 0 0;border:1px solid var(--line);border-bottom:none}
+.pday h4 em{color:var(--acc);font-style:normal}
+.ptab{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 6px 6px}
+.ptab th{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--line)}
+.ptab td{padding:7px 8px;border-bottom:1px dashed var(--line);line-height:1.35;vertical-align:top}
+.ptab tr:last-child td{border-bottom:none}
+.ptab .ld{font-family:'IBM Plex Mono',monospace;font-weight:700;white-space:nowrap}
+.ptab .inc{font-family:'IBM Plex Mono',monospace;color:var(--acc);font-weight:700;white-space:nowrap}
+.pnote{font-size:12.5px;color:var(--dim);line-height:1.55;margin:10px 2px 18px}
+
 /* ---------- TIMER ---------- */
 #timer{
   position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(90px);
-  background:var(--panel2);border:1px solid var(--acc);border-radius:40px;
+  background:var(--txt);border-radius:40px;
   padding:12px 26px;display:flex;gap:16px;align-items:center;z-index:100;
-  box-shadow:0 8px 30px rgba(0,0,0,.6);transition:transform .3s;
+  box-shadow:0 8px 30px rgba(36,31,22,.35);transition:transform .3s;
 }
 #timer.show{transform:translateX(-50%) translateY(0)}
-#timer .t{font-family:'Anton',sans-serif;font-size:26px;color:var(--acc);min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
-#timer.zero .t{color:var(--ok)}
-#timer button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:6px 13px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.06em;line-height:1.8}
+#timer .t{font-family:'Anton',sans-serif;font-size:26px;color:#ffb46b;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+#timer.zero .t{color:#7be3a1}
+#timer button{background:none;border:1px solid rgba(246,242,234,.35);color:rgba(246,242,234,.8);border-radius:20px;padding:6px 13px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer}
+footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--txt);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.06em;line-height:1.8}
 @media(max-width:480px){
   .ex-grid{grid-template-columns:1fr 1fr;}
   .cell:nth-child(3),.cell:nth-child(4){border-top:1px solid var(--line)}
@@ -190,7 +233,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
 <header>
   <div class="kicker">Bloco 01 · Ênfase Estética · 6x/semana</div>
   <h1>Gerson<br><span>Prioridade&nbsp;Silhueta</span></h1>
-  <p class="sub">5 semanas. Volume realocado para os três pontos falhos mapeados nas fotos. Perna concentrada em 1 sessão. Cardio acoplado por dia. Dupla progressão com teto de RPE.</p>
+  <p class="sub">5 semanas. Volume realocado para os três pontos falhos. Perna em 2 estímulos (1 sessão + extensora na quinta). Cardio acoplado por dia. Dupla progressão com teto de RPE.</p>
   <div class="pfrow">
     <span class="pf pf1">PF1 · MEIO DE COSTAS</span>
     <span class="pf pf2">PF2 · DELTOIDE LATERAL</span>
@@ -198,33 +241,116 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-fa
   </div>
 </header>
 
-<div class="weeks" id="weeks"></div>
-<div class="wkbanner" id="wkbanner"></div>
+<div class="nav" id="nav">
+  <div class="nv" data-v="treino">Treino</div>
+  <div class="nv" data-v="tecnicas">Técnicas</div>
+  <div class="nv" data-v="progressao">Progressão</div>
+</div>
 
-<div class="days" id="days"></div>
+<!-- ===== VIEW: TREINO ===== -->
+<div id="view-treino">
+  <div class="weeks" id="weeks"></div>
+  <div class="wkbanner" id="wkbanner"></div>
+  <div class="days" id="days"></div>
+  <div id="session"></div>
 
-<div id="session"></div>
+  <div class="rules">
+    <h3 class="sec">Regras do <span>bloco</span></h3>
+    <div class="rule"><b>R1</b><div><strong>Dupla progressão.</strong> Sobe repetição dentro do range primeiro. Carga só sobe (+2,5 kg superiores / +5 kg inferiores) quando TODAS as séries baterem o teto do range em 2 sessões seguidas.</div></div>
+    <div class="rule"><b>R2</b><div><strong>Teto de esforço.</strong> Máximo 2 séries a RPE 9 por sessão. Zero séries até a falha. Sessão bem executada termina com reserva.</div></div>
+    <div class="rule"><b>R3</b><div><strong>Feeders.</strong> Primeiro composto do dia: 2 feeders antes das séries válidas. Não contam como volume.</div></div>
+    <div class="rule"><b>R4</b><div><strong>Técnica intensificadora.</strong> Máximo 1 por sessão, só no exercício marcado FINISHER, nas Semanas 3 e 4. Ver aba Técnicas.</div></div>
+    <div class="rule"><b>R5</b><div><strong>Cadência.</strong> 2s concêntrica · 1-2s pico · 2-3s excêntrica nos isoladores de ponto falho (laterais, crossover, remada aberta).</div></div>
+    <div class="rule"><b>R6</b><div><strong>Descanso é piso, não teto.</strong> Em composto, se precisar de mais 30-60s para manter as repetições, espera. Nunca encurta abaixo do prescrito.</div></div>
+    <div class="rule"><b>R7</b><div><strong>Troca de exercício.</strong> O botão ⇄ troca por substituto equivalente (máquina ocupada, viagem). Mesma faixa de reps; recalibre a carga. Troca é exceção, não rotina.</div></div>
 
-<div class="rules">
-  <h3>Regras do <span>bloco</span></h3>
-  <div class="rule"><b>R1</b><div><strong>Dupla progressão.</strong> Sobe repetição dentro do range primeiro. Carga só sobe (+2,5 kg superiores / +5 kg inferiores) quando TODAS as séries baterem o teto do range em 2 sessões seguidas.</div></div>
-  <div class="rule"><b>R2</b><div><strong>Teto de esforço.</strong> Máximo 2 séries a RPE 9 por sessão. Zero séries até a falha. Sessão bem executada termina com reserva.</div></div>
-  <div class="rule"><b>R3</b><div><strong>Feeders.</strong> Primeiro composto do dia: 2 feeders antes das séries válidas. Não contam como volume.</div></div>
-  <div class="rule"><b>R4</b><div><strong>Técnica intensificadora.</strong> Máximo 1 por sessão, só no exercício marcado FINISHER, nas Semanas 3 e 4. Fora disso, séries retas. Empilhar técnica é o erro do programa anterior — não repete.</div></div>
-  <div class="rule"><b>R5</b><div><strong>Cadência.</strong> 2s concêntrica · 1-2s pico · 2-3s excêntrica nos isoladores de ponto falho (laterais, crossover, remada aberta).</div></div>
-  <div class="rule"><b>R6</b><div><strong>Cargas "calibrar".</strong> Na Semana 1, encontre a carga que fecha o range a RPE 7 e anote no campo kg. Ela vira sua referência do bloco.</div></div>
-
-  <h3 style="margin-top:26px">Volume semanal <span>por alvo</span></h3>
-  <div class="volgrid">
-    <div class="vol"><div class="v">18</div><span class="k">Delt. lateral<br>séries/sem</span></div>
-    <div class="vol"><div class="v">12</div><span class="k">Peito superior<br>séries/sem</span></div>
-    <div class="vol"><div class="v">15</div><span class="k">Meio de costas<br>séries/sem</span></div>
-    <div class="vol"><div class="v">9</div><span class="k">Largura (lats)<br>séries/sem</span></div>
-    <div class="vol"><div class="v">21</div><span class="k">Perna<br>séries/sem</span></div>
-    <div class="vol"><div class="v">8</div><span class="k">Posterior ombro<br>séries/sem</span></div>
-    <div class="vol"><div class="v">8</div><span class="k">Bíceps<br>séries/sem</span></div>
-    <div class="vol"><div class="v">8</div><span class="k">Tríceps<br>séries/sem</span></div>
+    <h3 class="sec" style="margin-top:26px">Volume semanal <span>por alvo</span></h3>
+    <div class="volgrid">
+      <div class="vol"><div class="v">18</div><span class="k">Delt. lateral<br>séries/sem</span></div>
+      <div class="vol"><div class="v">12</div><span class="k">Peito superior<br>séries/sem</span></div>
+      <div class="vol"><div class="v">15</div><span class="k">Meio de costas<br>séries/sem</span></div>
+      <div class="vol"><div class="v">9</div><span class="k">Largura (lats)<br>séries/sem</span></div>
+      <div class="vol"><div class="v">21</div><span class="k">Perna<br>séries/sem</span></div>
+      <div class="vol"><div class="v">8</div><span class="k">Posterior ombro<br>séries/sem</span></div>
+      <div class="vol"><div class="v">8</div><span class="k">Bíceps<br>séries/sem</span></div>
+      <div class="vol"><div class="v">8</div><span class="k">Tríceps<br>séries/sem</span></div>
+    </div>
   </div>
+</div>
+
+<!-- ===== VIEW: TÉCNICAS ===== -->
+<div id="view-tecnicas" style="display:none">
+  <h3 class="sec" style="margin-top:14px">Técnicas do <span>bloco</span></h3>
+  <p class="pnote">Cada técnica abaixo aparece no treino com o selo correspondente. Regra inegociável: máximo 1 técnica intensificadora por sessão, sempre no isolador marcado FINISHER, e só nas Semanas 3 e 4. Empilhar técnica reduz o desempenho das séries seguintes e não adiciona hipertrofia.</p>
+
+  <div class="tec">
+    <h4>Dropset <span>FINISHER · S3-S4</span></h4>
+    <p>Ao terminar a última série no range alvo, reduz a carga imediatamente e continua até perto da falha. No bloco: 2 quedas de ~25% cada, sem descanso entre elas.</p>
+    <div class="how"><b>Como executar</b>Exemplo na elevação lateral com 12 kg: série até RPE 9 → troca para 9 kg, repete até RPE 9 → troca para 7 kg, repete → fim. Total: 1 série vira 3 esforços contínuos. Usada nos finishers de segunda, quarta, quinta e sábado.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Rest-Pause <span>FINISHER · S3-S4</span></h4>
+    <p>Ao terminar a última série, descansa só 15 segundos e volta com a MESMA carga para repetições extras. Aproveita a recuperação parcial para acumular repetições efetivas.</p>
+    <div class="how"><b>Como executar</b>Exemplo no encolhimento: última série de 12 → apoia os halteres, 15s de pausa → mais 4-6 repetições → fim. Uma pausa só, não três. Usada nos finishers de terça e sexta.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Feeder Sets <span>Todas as semanas</span></h4>
+    <p>Séries de alimentação antes do primeiro composto do dia: sobem gradualmente até a carga de trabalho preparando articulação e sistema nervoso, sem gerar fadiga.</p>
+    <div class="how"><b>Como executar</b>Feeder 1 com ~50% da carga de trabalho, 10-12 reps fáceis. Feeder 2 com ~75%, 5-6 reps. Depois entram as séries válidas. Feeders não contam no volume e nunca chegam perto do esforço.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Dupla Progressão <span>Motor do bloco</span></h4>
+    <p>O método que decide quando a carga sobe. Primeiro você progride em repetições dentro do range; a carga só sobe quando o teto do range é batido em todas as séries por 2 sessões seguidas.</p>
+    <div class="how"><b>Como executar</b>Range 6-8: fez 8-8-8 na Semana 1 E na Semana 2 → Semana 3 sobe +2,5 kg (superiores) ou +5 kg (inferiores) e volta para 6-6-6. Fez 8-7-6? Mantém a carga e segue subindo repetição. Ver aba Progressão.</div>
+  </div>
+
+  <div class="tec">
+    <h4>RPE — Escala de Esforço <span>Toda série</span></h4>
+    <p>RPE mede quantas repetições sobraram no tanque. É o que controla o bloco inteiro: cada semana tem um alvo.</p>
+    <table class="rpetab">
+      <tr><th>RPE</th><th>Sobram</th><th>Quando</th></tr>
+      <tr><td>7</td><td>3 reps</td><td>Semana 1 (calibração) e feeders</td></tr>
+      <tr><td>8</td><td>2 reps</td><td>Padrão das Semanas 2-3</td></tr>
+      <tr><td>9</td><td>1 rep</td><td>Semana 4, máximo 2 séries por sessão</td></tr>
+      <tr><td>10</td><td>falha</td><td>NUNCA neste bloco</td></tr>
+      <tr><td>6</td><td>4 reps</td><td>Semana 5 (deload) inteira</td></tr>
+    </table>
+  </div>
+
+  <div class="tec">
+    <h4>Cadência + Pico de Contração <span>Isoladores PF</span></h4>
+    <p>Tempo controlado em cada fase do movimento. Nos isoladores de ponto falho, a excêntrica lenta e o pico seguram a tensão onde o músculo mais responde.</p>
+    <div class="how"><b>Como executar</b>2s subindo · 1-2s segurando contraído (pico) · 2-3s descendo. Aplicar em: elevações laterais, crossover, remada aberta, facepull, extensora. Nos compostos pesados a cadência é natural: controla a descida, sobe firme.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Backoff Sets <span>Sábado</span></h4>
+    <p>Repetir um exercício da semana com ~20% menos carga e mais repetições. É a segunda frequência do peito superior sem custo articular de carga máxima: foco total em execução e contração.</p>
+    <div class="how"><b>Como executar</b>Chest press inclinado de segunda com 92,5 kg → sábado com ~75 kg em 10-12 reps perfeitas, cadência controlada.</div>
+  </div>
+
+  <div class="tec">
+    <h4>Zona 2 e HIIT <span>Cardio</span></h4>
+    <p>Zona 2: FC 130-140 bpm, esforço em que a conversa é possível. Constrói base aeróbica e recuperação sem interferir na hipertrofia. HIIT: tiros curtos de 20s forte / 40s leve, no máximo 2x por semana e sempre depois do peso, nunca antes.</p>
+    <div class="how"><b>No bloco</b>Zona 2 na segunda (20min), quinta (25min) e sábado (25-30min). HIIT na terça (12min) e sexta (15min). Quarta e domingo: sem cardio. Na Semana 5 todo HIIT vira Zona 2 leve de 20min.</div>
+  </div>
+</div>
+
+<!-- ===== VIEW: PROGRESSÃO ===== -->
+<div id="view-progressao" style="display:none">
+  <h3 class="sec" style="margin-top:14px">A onda das <span>5 semanas</span></h3>
+  <div class="wave">
+    <div class="wv"><div class="s">S1</div><span class="t">Calibração<br>RPE 7<br>piso do range</span></div>
+    <div class="wv"><div class="s">S2</div><span class="t">Acúmulo<br>RPE 7-8<br>sobe reps</span></div>
+    <div class="wv"><div class="s">S3</div><span class="t">Progressão<br>RPE 8<br>sobe carga*</span></div>
+    <div class="wv"><div class="s">S4</div><span class="t">Pico<br>RPE 8-9<br>carga máxima</span></div>
+    <div class="wv"><div class="s">S5</div><span class="t">Deload<br>RPE 6<br>-40% séries</span></div>
+  </div>
+  <p class="pnote">*A carga sobe na S3 (e de novo na S4, se merecer) APENAS nos exercícios onde você bateu o teto do range em todas as séries por 2 sessões seguidas. O incremento de cada exercício está na tabela abaixo. Exercício que não bateu o teto mantém a carga e continua subindo repetição — isso também é progresso. Anote a carga real no campo kg da aba Treino: ele salva sozinho no celular.</p>
+  <div id="progtables"></div>
 </div>
 
 <footer>
@@ -246,10 +372,10 @@ const WEEKS = {
      desc:"Mesmas cargas da Semana 1. Objetivo: subir repetições dentro do range. Anote em quais exercícios você bateu o TETO do range em todas as séries.",
      cardio:"Cardio conforme o dia."},
   3:{label:"Progressão",rpe:"RPE 8",tech:true,mult:1,
-     desc:"Onde você bateu o teto do range nas Semanas 1 E 2: +2,5 kg (superiores) ou +5 kg (inferiores) e volte ao piso do range. Onde não bateu, mantém carga e segue subindo repetição. Técnica intensificadora liberada SÓ no FINISHER do dia, última série.",
+     desc:"Onde você bateu o teto do range nas Semanas 1 E 2: sobe o incremento do exercício (ver aba Progressão) e volta ao piso do range. Onde não bateu, mantém carga e segue subindo repetição. Técnica liberada SÓ no FINISHER, última série.",
      cardio:"Cardio conforme o dia."},
   4:{label:"Pico",rpe:"RPE 8-9",tech:true,mult:1,
-     desc:"Semana mais pesada do bloco. Até 2 séries por sessão podem chegar a RPE 9 (nunca falha). Técnica intensificadora LIBERADA apenas no exercício FINISHER de cada dia, na última série.",
+     desc:"Semana mais pesada do bloco. Até 2 séries por sessão podem chegar a RPE 9 (nunca falha). Técnica intensificadora apenas no FINISHER de cada dia, na última série.",
      cardio:"Cardio conforme o dia (HIIT mantido)."},
   5:{label:"Deload",rpe:"RPE 6",tech:false,mult:0.6,
      desc:"Descarga: séries reduzidas (já ajustadas abaixo), mesmas cargas, todas a RPE 6 — longe do esforço. Sem técnica nenhuma. É aqui que o bloco vira músculo. Depois: fotos padronizadas e reavaliação.",
@@ -260,63 +386,63 @@ const DAYS = [
  {id:"seg",d:"SEG",g:"Peito sup",title:"Peito Superior",em:"+ Delt Lateral",foco:"PF3 · PF2",
   cardio:{t:"ZONA 2",p:"<b>20 min esteira inclinada</b> pós-treino · FC 130–140 bpm · conversa possível, mas com esforço."},
   ex:[
-   {n:"Chest Press Inclinado Máquina",tag:["PF3","COMPOSTO"],load:"92.5",feed:2,sets:3,reps:"6–8",rest:120,cue:"Composto principal do bloco para clavicular. Escápulas travadas, desce controlado até alongar."},
-   {n:"Supino Inclinado c/ Halteres",tag:["PF3"],load:"",feed:0,sets:3,reps:"8–10",rest:90,cue:"Banco a 30°. Halteres descem abertos até alongamento total do peitoral superior."},
-   {n:"Crossover Polia Baixa (baixo → alto)",tag:["PF3"],load:"",feed:0,sets:3,reps:"12–15",rest:60,cue:"Trajetória de baixo para cima terminando na altura do queixo. Pico de contração 1s. Cadência R5."},
-   {n:"Elevação Lateral Máquina",tag:["PF2"],load:"40",feed:0,sets:4,reps:"12–15",rest:60,cue:"Calibração em aberto: reporte reps + RPE de 3 séries limpas antes de qualquer aumento."},
-   {n:"Elevação Lateral c/ Halteres",tag:["PF2"],load:"",feed:0,sets:3,reps:"12–15",rest:60,cue:"Cotovelo liderando, sobe até a linha do ombro. Sem balanço de tronco.",fin:"Dropset: 2 quedas de ~25% na última série"},
-   {n:"Abdominal Máquina",tag:[],load:"30",feed:0,sets:3,reps:"10–12",rest:60,cue:"Expira contraindo, 2s de pico."}
+   {n:"Chest Press Inclinado Máquina",tag:["PF3","COMPOSTO"],load:"92.5",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Composto principal do bloco para clavicular. Escápulas travadas, desce controlado até alongar.",alts:["Supino Inclinado no Smith","Supino Inclinado c/ Barra"]},
+   {n:"Supino Inclinado c/ Halteres",tag:["PF3"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Banco a 30°. Halteres descem abertos até alongamento total do peitoral superior.",alts:["Chest Press Inclinado (pegada neutra)","Supino Inclinado no Smith"]},
+   {n:"Crossover Polia Baixa (baixo → alto)",tag:["PF3"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Trajetória de baixo para cima terminando na altura do queixo. Pico de contração 1s. Cadência R5.",alts:["Crucifixo Inclinado c/ Halteres","Crossover Unilateral Polia Baixa"]},
+   {n:"Elevação Lateral Máquina",tag:["PF2"],load:"40",inc:2.5,feed:0,sets:4,reps:"12–15",rest:60,cue:"Calibração em aberto: reporte reps + RPE de 3 séries limpas antes de qualquer aumento.",alts:["Elevação Lateral Halteres Sentado","Elevação Lateral na Polia"]},
+   {n:"Elevação Lateral c/ Halteres",tag:["PF2"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Cotovelo liderando, sobe até a linha do ombro. Sem balanço de tronco.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Elevação Lateral na Polia","Elevação Lateral Máquina"]},
+   {n:"Abdominal Máquina",tag:[],load:"30",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Expira contraindo, 2s de pico.",alts:["Crunch na Polia Alta","Prancha c/ Carga"]}
   ]},
  {id:"ter",d:"TER",g:"Costas esp",title:"Costas Espessura",em:"+ Posterior / Trapézio",foco:"PF1",
   cardio:{t:"HIIT",p:"<b>12 min bike</b> pós-treino · 8 tiros de 20s forte / 40s leve · aquecer 2 min antes."},
   ex:[
-   {n:"Remada Máquina Fechada",tag:["PF1","COMPOSTO"],load:"95",feed:2,sets:3,reps:"6–8",rest:120,cue:"Peito apoiado, puxa com cotovelo rente ao corpo, segura 1s com escápulas retraídas."},
-   {n:"Remada Baixa Polia (pegada neutra)",tag:["PF1"],load:"",feed:0,sets:3,reps:"8–10",rest:90,cue:"Tronco fixo. O movimento termina quando as escápulas fecham por completo."},
-   {n:"Remada Aberta Máquina (cotovelos altos)",tag:["PF1"],load:"",feed:0,sets:3,reps:"10–12",rest:75,cue:"Pegada aberta, cotovelos na linha do ombro. Alvo direto: romboides e trapézio médio. Cadência R5."},
-   {n:"Crucifixo Inverso Máquina",tag:["POST. OMBRO"],load:"90",feed:0,sets:3,reps:"12–15",rest:60,cue:"Braços quase estendidos, abre até o plano do tronco. Pico de 1s."},
-   {n:"Facepull na Polia",tag:["PF1","POST. OMBRO"],load:"",feed:0,sets:3,reps:"12–15",rest:60,cue:"Corda na altura do rosto, puxa separando as mãos e rodando externamente."},
-   {n:"Encolhimento c/ Halteres",tag:[],load:"",feed:0,sets:3,reps:"10–12",rest:60,cue:"Sobe reto, segura 2s no topo. Sem rolar os ombros.",fin:"Rest-pause: 15s de pausa + repetições extras na última série"}
+   {n:"Remada Máquina Fechada",tag:["PF1","COMPOSTO"],load:"95",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Peito apoiado, puxa com cotovelo rente ao corpo, segura 1s com escápulas retraídas.",alts:["Remada Curvada c/ Barra","Remada T c/ Apoio de Peito"]},
+   {n:"Remada Baixa Polia (pegada neutra)",tag:["PF1"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Tronco fixo. O movimento termina quando as escápulas fecham por completo.",alts:["Remada Máquina Pegada Neutra","Remada Unilateral c/ Halter"]},
+   {n:"Remada Aberta Máquina (cotovelos altos)",tag:["PF1"],load:"",inc:2.5,feed:0,sets:3,reps:"10–12",rest:75,cue:"Pegada aberta, cotovelos na linha do ombro. Alvo direto: romboides e trapézio médio. Cadência R5.",alts:["Remada Alta na Polia c/ Corda (ao rosto)","Remada Curvada Pegada Aberta"]},
+   {n:"Crucifixo Inverso Máquina",tag:["POST. OMBRO"],load:"90",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Braços quase estendidos, abre até o plano do tronco. Pico de 1s.",alts:["Crucifixo Inverso c/ Halteres","Crucifixo Inverso na Polia"]},
+   {n:"Facepull na Polia",tag:["PF1","POST. OMBRO"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Corda na altura do rosto, puxa separando as mãos e rodando externamente.",alts:["Crucifixo Inverso Unilateral na Polia","Remada Alta c/ Corda"]},
+   {n:"Encolhimento c/ Halteres",tag:[],load:"",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Sobe reto, segura 2s no topo. Sem rolar os ombros.",fin:"Rest-pause: 15s de pausa + repetições extras na última série",alts:["Encolhimento no Smith","Encolhimento Máquina"]}
   ]},
- {id:"qua",d:"QUA",g:"Perna",title:"Perna Completa",em:"Sessão única da semana",foco:"QUAD · POST · PANT",
+ {id:"qua",d:"QUA",g:"Perna",title:"Perna Completa",em:"Sessão principal",foco:"QUAD · POST · PANT",
   cardio:{t:"OFF",p:"<b>Sem cardio hoje.</b> Opcional: caminhada leve de 10 min para circulação. A sessão já é o estressor do dia."},
   ex:[
-   {n:"Leg Press 45°",tag:["COMPOSTO"],load:"300",feed:2,sets:3,reps:"6–8",rest:150,cue:"Amplitude total sem retroversão de pélvis. É o único dia de perna: cada série vale."},
-   {n:"Hack Squat",tag:["COMPOSTO"],load:"90",feed:0,sets:3,reps:"8–10",rest:120,cue:"Carga provisória: confirmar em RPE 8 antes de estabelecer. Desce fundo, joelho acompanha a ponta do pé."},
-   {n:"Mesa Flexora",tag:["POST"],load:"54",feed:0,sets:3,reps:"10–12",rest:75,cue:"Quadril colado no banco. Excêntrica de 3s."},
-   {n:"Stiff c/ Halteres",tag:["POST"],load:"56",feed:0,sets:3,reps:"8–10",rest:90,cue:"Desce até o alongamento máximo do posterior, coluna neutra. Carga total (par somado)."},
-   {n:"Cadeira Extensora",tag:["QUAD"],load:"120",feed:0,sets:2,reps:"12–15",rest:75,cue:"Pico de contração 2s no topo.",fin:"Dropset: 2 quedas de ~25% na última série"},
-   {n:"Panturrilha Máquina",tag:["PANT"],load:"135",feed:0,sets:4,reps:"10–15",rest:60,cue:"Pausa de 2s no alongamento embaixo. Sem quicar."}
+   {n:"Leg Press 45°",tag:["COMPOSTO"],load:"300",inc:5,feed:2,sets:3,reps:"6–8",rest:150,cue:"Amplitude total sem retroversão de pélvis. Sessão principal de perna: cada série vale.",alts:["Agachamento Pêndulo","Leg Press Horizontal"]},
+   {n:"Hack Squat",tag:["COMPOSTO"],load:"90",inc:5,feed:0,sets:3,reps:"8–10",rest:120,cue:"Carga provisória: confirmar em RPE 8 antes de estabelecer. Desce fundo, joelho acompanha a ponta do pé.",alts:["Agachamento no Smith","Leg Press 45° (pés baixos)"]},
+   {n:"Mesa Flexora",tag:["POST"],load:"54",inc:2.5,feed:0,sets:3,reps:"10–12",rest:75,cue:"Quadril colado no banco. Excêntrica de 3s.",alts:["Flexora Sentada","Flexora Unilateral em Pé"]},
+   {n:"Stiff c/ Halteres",tag:["POST"],load:"56",inc:5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Desce até o alongamento máximo do posterior, coluna neutra. Carga total (par somado).",alts:["Stiff c/ Barra","RDL no Smith"]},
+   {n:"Cadeira Extensora",tag:["QUAD"],load:"120",inc:5,feed:0,sets:2,reps:"12–15",rest:75,cue:"Pico de contração 2s no topo.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Extensora Unilateral","Sissy Squat Assistido"]},
+   {n:"Panturrilha Máquina",tag:["PANT"],load:"135",inc:5,feed:0,sets:4,reps:"10–15",rest:60,cue:"Pausa de 2s no alongamento embaixo. Sem quicar.",alts:["Panturrilha no Leg Press","Panturrilha em Pé no Smith"]}
   ]},
  {id:"qui",d:"QUI",g:"Ombro",title:"Delt Lateral",em:"+ Tríceps + Quad",foco:"PF2 · QUAD",
   cardio:{t:"ZONA 2",p:"<b>25 min esteira ou escada</b> pós-treino · FC 130–140 bpm."},
   ex:[
-   {n:"Desenvolvimento Militar Sentado",tag:["COMPOSTO"],load:"55",feed:2,sets:3,reps:"6–8",rest:120,cue:"Único press do dia. Desce até a linha da orelha, sobe sem hiperextender lombar."},
-   {n:"Elevação Lateral Máquina",tag:["PF2"],load:"40",feed:0,sets:4,reps:"10–12",rest:60,cue:"Range um pouco mais pesado que na segunda. Controle total na descida."},
-   {n:"Elevação Lateral Unilateral na Polia",tag:["PF2"],load:"",feed:0,sets:3,reps:"12–15",rest:60,cue:"Polia na altura do quadril, atrás do corpo. Tensão contínua no deltoide médio. Cadência R5."},
-   {n:"Crucifixo Inverso Unilateral na Polia",tag:["POST. OMBRO"],load:"",feed:0,sets:2,reps:"12–15",rest:60,cue:"Complemento leve de posterior. Sem pausa longa entre lados."},
-   {n:"Cadeira Extensora (2ª frequência)",tag:["QUAD"],load:"105",feed:0,sets:3,reps:"12–15",rest:75,cue:"Estímulo extra de quadríceps no meio da semana, ~85% da carga de quarta. Pico de 2s no topo, sem levar a RPE 9."},
-   {n:"Tríceps Corda",tag:["TRÍCEPS"],load:"55",feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelo fixo, abre a corda no final."},
-   {n:"Tríceps Francês Unilateral na Polia",tag:["TRÍCEPS"],load:"",feed:0,sets:2,reps:"12–15",rest:60,cue:"Alongamento máximo da cabeça longa atrás da cabeça.",fin:"Dropset: 2 quedas de ~25% na última série"}
+   {n:"Desenvolvimento Militar Sentado",tag:["COMPOSTO"],load:"55",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Único press do dia. Desce até a linha da orelha, sobe sem hiperextender lombar.",alts:["Desenvolvimento Máquina","Desenvolvimento c/ Halteres"]},
+   {n:"Elevação Lateral Máquina",tag:["PF2"],load:"40",inc:2.5,feed:0,sets:4,reps:"10–12",rest:60,cue:"Range um pouco mais pesado que na segunda. Controle total na descida.",alts:["Elevação Lateral Halteres Sentado","Elevação Lateral na Polia"]},
+   {n:"Elevação Lateral Unilateral na Polia",tag:["PF2"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Polia na altura do quadril, atrás do corpo. Tensão contínua no deltoide médio. Cadência R5.",alts:["Elevação Lateral c/ Halteres","Elevação Lateral Máquina"]},
+   {n:"Crucifixo Inverso Unilateral na Polia",tag:["POST. OMBRO"],load:"",inc:2.5,feed:0,sets:2,reps:"12–15",rest:60,cue:"Complemento leve de posterior. Sem pausa longa entre lados.",alts:["Crucifixo Inverso Máquina","Facepull na Polia"]},
+   {n:"Cadeira Extensora (2ª frequência)",tag:["QUAD"],load:"105",inc:5,feed:0,sets:3,reps:"12–15",rest:75,cue:"Estímulo extra de quadríceps no meio da semana, ~85% da carga de quarta. Pico de 2s, sem passar de RPE 8.",alts:["Extensora Unilateral","Leg Press Moderado 15-20"]},
+   {n:"Tríceps Corda",tag:["TRÍCEPS"],load:"55",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelo fixo, abre a corda no final.",alts:["Tríceps Barra Reta na Polia","Tríceps Unilateral na Polia"]},
+   {n:"Tríceps Francês Unilateral na Polia",tag:["TRÍCEPS"],load:"",inc:2.5,feed:0,sets:2,reps:"12–15",rest:60,cue:"Alongamento máximo da cabeça longa atrás da cabeça.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Tríceps Testa c/ Halteres","Tríceps Francês c/ Corda"]}
   ]},
  {id:"sex",d:"SEX",g:"Costas larg",title:"Costas Largura",em:"+ Bíceps",foco:"PF1 · LATS",
   cardio:{t:"HIIT",p:"<b>15 min bike ou remo</b> pós-treino · 10 tiros de 20s forte / 40s leve."},
   ex:[
-   {n:"Puxada Alta Máquina",tag:["COMPOSTO","LATS"],load:"95",feed:2,sets:3,reps:"6–8",rest:120,cue:"Puxa com o cotovelo em direção ao bolso. Tronco levemente inclinado, sem embalo."},
-   {n:"Puxada Supinada Fechada",tag:["LATS"],load:"",feed:0,sets:3,reps:"8–10",rest:90,cue:"Pegada supinada na largura dos ombros. Alonga completo no topo."},
-   {n:"Pulldown Reto (braço estendido)",tag:["LATS"],load:"47",feed:0,sets:3,reps:"10–12",rest:60,cue:"Braços quase retos, leva a barra até a coxa. Isolamento puro de lat."},
-   {n:"Remada Unilateral c/ Halter (serrote)",tag:["PF1"],load:"",feed:0,sets:3,reps:"8–10",rest:75,cue:"Puxa para o quadril, segura 1s. Dose extra de espessura no dia de largura."},
-   {n:"Rosca Scott Máquina",tag:["BÍCEPS"],load:"82",feed:0,sets:3,reps:"8–10",rest:60,cue:"Excêntrica de 3s, sem estender totalmente embaixo."},
-   {n:"Rosca Martelo c/ Halteres",tag:["BÍCEPS"],load:"",feed:0,sets:2,reps:"10–12",rest:60,cue:"Braquial e antebraço. Sobe sem balanço.",fin:"Rest-pause: 15s de pausa + repetições extras na última série"}
+   {n:"Puxada Alta Máquina",tag:["COMPOSTO","LATS"],load:"95",inc:2.5,feed:2,sets:3,reps:"6–8",rest:120,cue:"Puxa com o cotovelo em direção ao bolso. Tronco levemente inclinado, sem embalo.",alts:["Puxada na Polia Pegada Aberta","Barra Fixa Assistida (Graviton)"]},
+   {n:"Puxada Supinada Fechada",tag:["LATS"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:90,cue:"Pegada supinada na largura dos ombros. Alonga completo no topo.",alts:["Puxada Neutra Fechada (triângulo)","Barra Fixa Supinada Assistida"]},
+   {n:"Pulldown Reto (braço estendido)",tag:["LATS"],load:"47",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Braços quase retos, leva a barra até a coxa. Isolamento puro de lat.",alts:["Pullover c/ Halter","Pulldown c/ Corda"]},
+   {n:"Remada Unilateral c/ Halter (serrote)",tag:["PF1"],load:"",inc:2.5,feed:0,sets:3,reps:"8–10",rest:75,cue:"Puxa para o quadril, segura 1s. Dose única de espessura no dia de largura — o volume de remada pesada mora na terça.",alts:["Remada Baixa Polia Neutra","Remada Máquina Fechada"]},
+   {n:"Rosca Scott Máquina",tag:["BÍCEPS"],load:"82",inc:2.5,feed:0,sets:3,reps:"8–10",rest:60,cue:"Excêntrica de 3s, sem estender totalmente embaixo.",alts:["Rosca Direta Barra W","Rosca Banco 45° c/ Halteres"]},
+   {n:"Rosca Martelo c/ Halteres",tag:["BÍCEPS"],load:"",inc:2.5,feed:0,sets:2,reps:"10–12",rest:60,cue:"Braquial e antebraço. Sobe sem balanço.",fin:"Rest-pause: 15s de pausa + repetições extras na última série",alts:["Rosca Martelo c/ Corda na Polia","Rosca Inversa c/ Barra"]}
   ]},
  {id:"sab",d:"SÁB",g:"Pump",title:"Pump Metabólico",em:"Peito Sup + Delts + Braços",foco:"PF3 · PF2",
   cardio:{t:"ZONA 2",p:"<b>25–30 min</b> pós-treino · FC 130–140 bpm · maior sessão aeróbica da semana."},
   ex:[
-   {n:"Chest Press Inclinado Máquina (backoff)",tag:["PF3"],load:"75",feed:0,sets:3,reps:"10–12",rest:90,cue:"~20% abaixo da carga de segunda. Foco em contração, não em carga. Segunda frequência do peito superior."},
-   {n:"Crossover Polia Baixa (baixo → alto)",tag:["PF3"],load:"",feed:0,sets:3,reps:"12–15",rest:60,cue:"Mesma execução de segunda. Pico de 1s."},
-   {n:"Elevação Lateral c/ Halteres (leve)",tag:["PF2"],load:"",feed:0,sets:4,reps:"15–20",rest:45,cue:"Carga leve, queima alta. Terceira frequência de lateral na semana.",fin:"Dropset: 2 quedas de ~25% na última série"},
-   {n:"Rosca Direta Barra W",tag:["BÍCEPS"],load:"",feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelos colados no tronco."},
-   {n:"Tríceps Corda (backoff)",tag:["TRÍCEPS"],load:"45",feed:0,sets:3,reps:"12–15",rest:60,cue:"Carga reduzida, repetições altas."},
-   {n:"Abdominal Máquina",tag:[],load:"30",feed:0,sets:3,reps:"12–15",rest:45,cue:"Fecha a semana. Pico de 2s."}
+   {n:"Chest Press Inclinado Máquina (backoff)",tag:["PF3"],load:"75",inc:2.5,feed:0,sets:3,reps:"10–12",rest:90,cue:"~20% abaixo da carga de segunda. Foco em contração, não em carga. Segunda frequência do peito superior.",alts:["Supino Inclinado Halteres (leve)","Supino Inclinado Smith (leve)"]},
+   {n:"Crossover Polia Baixa (baixo → alto)",tag:["PF3"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Mesma execução de segunda. Pico de 1s.",alts:["Crucifixo Inclinado c/ Halteres","Crossover Unilateral Polia Baixa"]},
+   {n:"Elevação Lateral c/ Halteres (leve)",tag:["PF2"],load:"",inc:2.5,feed:0,sets:4,reps:"15–20",rest:45,cue:"Carga leve, queima alta. Terceira frequência de lateral na semana.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Elevação Lateral na Polia (leve)","Elevação Lateral Máquina (leve)"]},
+   {n:"Rosca Direta Barra W",tag:["BÍCEPS"],load:"",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelos colados no tronco.",alts:["Rosca Alternada c/ Halteres","Rosca na Polia Barra Reta"]},
+   {n:"Tríceps Corda (backoff)",tag:["TRÍCEPS"],load:"45",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Carga reduzida, repetições altas.",alts:["Tríceps Barra Reta na Polia","Tríceps Unilateral na Polia"]},
+   {n:"Abdominal Máquina",tag:[],load:"30",inc:2.5,feed:0,sets:3,reps:"12–15",rest:45,cue:"Fecha a semana. Pico de 2s.",alts:["Crunch na Polia Alta","Prancha c/ Carga"]}
   ]},
  {id:"dom",d:"DOM",g:"Off",off:true}
 ];
@@ -329,14 +455,35 @@ const store={
 };
 let week=parseInt(store.get("week","1"));
 let dayIdx=parseInt(store.get("day","0"));
+let view=store.get("view","treino");
 if(!(week>=1&&week<=5))week=1;
 if(!(dayIdx>=0&&dayIdx<7))dayIdx=0;
+if(!["treino","tecnicas","progressao"].includes(view))view="treino";
 
 const effSets=(base)=>week===5?Math.max(2,Math.round(base*WEEKS[5].mult)):base;
 const setKey=(d,e,s)=>`w${week}_${d}_e${e}_s${s}`;
 const loadKey=(d,e)=>`load_${d}_e${e}`;
+const swapKey=(d,e)=>`swap_${d}_e${e}`;
 
-/* ================= RENDER ================= */
+function exName(d,ei){
+  const ex=d.ex[ei];
+  const s=parseInt(store.get(swapKey(d.id,ei),"0"));
+  if(s>0&&ex.alts&&ex.alts[s-1])return{name:ex.alts[s-1],swapped:true,orig:ex.n};
+  return{name:ex.n,swapped:false,orig:ex.n};
+}
+
+/* ================= NAV ================= */
+function renderNav(){
+  document.querySelectorAll(".nv").forEach(b=>{
+    b.classList.toggle("active",b.dataset.v===view);
+    b.onclick=()=>{view=b.dataset.v;store.set("view",view);renderAll()};
+  });
+  document.getElementById("view-treino").style.display=view==="treino"?"":"none";
+  document.getElementById("view-tecnicas").style.display=view==="tecnicas"?"":"none";
+  document.getElementById("view-progressao").style.display=view==="progressao"?"":"none";
+}
+
+/* ================= TREINO ================= */
 function renderWeeks(){
   const el=document.getElementById("weeks");
   el.innerHTML="";
@@ -376,8 +523,7 @@ function renderDays(){
     b.className="day"+(i===dayIdx?" active":"")+(d.off?" off":"");
     const pr=d.off?"":`<div class="prog-ring"><i style="width:${dayProgress(i)}%"></i></div>`;
     b.innerHTML=`<div class="d">${d.d}</div><span class="g">${d.g}</span>${pr}`;
-    if(!d.off)b.onclick=()=>{dayIdx=i;store.set("day",i);renderAll()};
-    else b.onclick=()=>{dayIdx=i;store.set("day",i);renderAll()};
+    b.onclick=()=>{dayIdx=i;store.set("day",i);renderAll()};
     el.appendChild(b);
   });
 }
@@ -398,10 +544,11 @@ function renderSession(){
       <h2>${d.title} <em>${d.em}</em></h2>
       <span class="foco">${d.foco} · ${wk.rpe}</span>
     </div>
-    <div class="bigbar"><i id="bigbarI" style="width:${dayProgress(dayIdx)}%"></i></div>`;
+    <div class="bigbar"><i style="width:${dayProgress(dayIdx)}%"></i></div>`;
 
   d.ex.forEach((ex,ei)=>{
     const n=effSets(ex.sets);
+    const nm=exName(d,ei);
     const tags=ex.tag.map(t=>{
       const cls=t==="PF1"?"tpf1":t==="PF2"?"tpf2":t==="PF3"?"tpf3":"";
       return `<span class="tag ${cls}">${t}</span>`;
@@ -417,18 +564,20 @@ function renderSession(){
       boxes+=`<div class="setbox${ck?' ck':''}" data-d="${d.id}" data-e="${ei}" data-s="${s}">${ck?'✓':'S'+(s+1)}</div>`;
     }
     const deload=week===5&&n<ex.sets?` <span style="color:var(--pf1);font-size:9px">(deload)</span>`:"";
+    const swapNote=nm.swapped?`<span class="swapped">⇄ substituindo: ${nm.orig}</span>`:"";
     html+=`
-    <div class="ex${allCk?' done':''}" id="ex_${ei}">
+    <div class="ex${allCk?' done':''}">
       <div class="ex-top">
-        <div style="display:flex;gap:10px">
+        <div style="display:flex;gap:10px;min-width:0">
           <div class="ex-num">${String(ei+1).padStart(2,"0")}</div>
           <div>
-            <div class="ex-name">${ex.n}</div>
+            <div class="ex-name">${nm.name}${swapNote}</div>
             <div class="ex-tags">${tags}${fin}</div>
           </div>
         </div>
+        ${ex.alts?`<button class="swapbtn" data-d="${d.id}" data-e="${ei}">⇄ trocar</button>`:""}
       </div>
-      <div class="ex-cue">${ex.cue}${ex.fin&&wk.tech?`<br><span style="color:var(--acc)">▸ ${ex.fin} (única técnica da sessão).</span>`:""}</div>
+      <div class="ex-cue">${nm.swapped?"Substituto equivalente: mesmo range e mesma função. Recalibre a carga se necessário.":ex.cue}${ex.fin&&wk.tech?`<br><span style="color:var(--acc);font-weight:600">▸ ${ex.fin} (única técnica da sessão).</span>`:""}</div>
       <div class="ex-grid">
         <div class="cell"><span class="lb">Séries${deload}</span><span class="vl">${n}×</span></div>
         <div class="cell"><span class="lb">Reps</span><span class="vl">${ex.reps}</span></div>
@@ -445,8 +594,7 @@ function renderSession(){
   el.querySelectorAll(".setbox").forEach(b=>{
     b.onclick=()=>{
       const k=setKey(b.dataset.d,b.dataset.e,b.dataset.s);
-      const on=store.get(k,"")==="1";
-      store.set(k,on?"":"1");
+      store.set(k,store.get(k,"")==="1"?"":"1");
       renderSession();renderDays();
     };
   });
@@ -456,9 +604,44 @@ function renderSession(){
   el.querySelectorAll(".rest-chip").forEach(c=>{
     c.onclick=()=>startTimer(parseInt(c.dataset.rest));
   });
+  el.querySelectorAll(".swapbtn").forEach(b=>{
+    b.onclick=()=>{
+      const d=DAYS.find(x=>x.id===b.dataset.d);
+      const ei=parseInt(b.dataset.e);
+      const total=1+(d.ex[ei].alts?d.ex[ei].alts.length:0);
+      const cur=parseInt(store.get(swapKey(d.id,ei),"0"));
+      store.set(swapKey(d.id,ei),String((cur+1)%total));
+      renderSession();
+    };
+  });
 }
 
-function renderAll(){renderWeeks();renderDays();renderSession();}
+/* ================= PROGRESSÃO ================= */
+function renderProg(){
+  const el=document.getElementById("progtables");
+  let html="";
+  DAYS.forEach(d=>{
+    if(d.off)return;
+    html+=`<div class="pday"><h4>${d.d} · ${d.title} <em>${d.em}</em></h4>
+      <table class="ptab">
+      <tr><th>Exercício</th><th>Range</th><th>Carga S1</th><th>Incremento*</th></tr>`;
+    d.ex.forEach((ex,ei)=>{
+      const saved=store.get(loadKey(d.id,ei),ex.load);
+      const nm=exName(d,ei);
+      html+=`<tr>
+        <td>${nm.name}${nm.swapped?' <span style="color:var(--acc);font-size:9.5px">⇄</span>':''}</td>
+        <td class="ld">${ex.reps}</td>
+        <td class="ld">${saved?saved+" kg":"calibrar"}</td>
+        <td class="inc">+${String(ex.inc).replace(".",",")} kg</td>
+      </tr>`;
+    });
+    html+=`</table></div>`;
+  });
+  html+=`<p class="pnote">*Aplicado quando o teto do range é batido em todas as séries por 2 sessões seguidas (regra R1). A coluna Carga S1 lê automaticamente o que você digitou na aba Treino. Meta realista do bloco: 1 a 2 incrementos por exercício nos compostos, e domínio total de execução nos isoladores. Progresso em isolador de ponto falho é medido em qualidade de contração e repetições, não só em kg.</p>`;
+  el.innerHTML=html;
+}
+
+function renderAll(){renderNav();if(view==="treino"){renderWeeks();renderDays();renderSession();}if(view==="progressao"){renderProg();}}
 
 /* ================= TIMER ================= */
 let tInt=null;
