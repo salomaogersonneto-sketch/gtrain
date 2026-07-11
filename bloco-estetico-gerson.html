@@ -68,6 +68,7 @@ h1 span{color:var(--acc)}
 }
 .wk .n{font-family:'Anton',sans-serif;font-size:24px;line-height:1;color:var(--txt)}
 .wk .l{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.05em;color:var(--dim);text-transform:uppercase;margin-top:4px;display:block}
+.wk .wd{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--ok);margin-top:2px;display:block;font-weight:700}
 .wk.active{border-color:var(--acc);background:var(--acc-soft);box-shadow:inset 0 -3px 0 var(--acc)}
 .wk.active .n{color:var(--acc)}
 .wkbanner{
@@ -83,7 +84,7 @@ h1 span{color:var(--acc)}
 .wkbanner .meta b{font-size:11px}
 
 /* ---------- DAY TABS ---------- */
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:16px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:16px}
 .day{
   background:var(--panel);border:1px solid var(--line);border-radius:6px;
   padding:9px 2px;text-align:center;cursor:pointer;transition:all .18s;
@@ -434,7 +435,7 @@ footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--txt);font-fam
 
 <footer>
   BLOCO ESTÉTICO 01 · GERSON SALOMÃO · BODYTECH SLZ<br>
-  DELT ANTERIOR: ZERO TRABALHO DIRETO (JÁ COBERTO PELOS PRESSES) · DOMINGO OFF TOTAL<br>
+  DELT ANTERIOR: ZERO TRABALHO DIRETO (JÁ COBERTO PELOS PRESSES) · 6 SESSÕES/SEMANA + 1 DIA OFF ONDE ENCAIXAR<br>
   APÓS A SEMANA 5: FOTOS PADRONIZADAS (MANHÃ, JEJUM, FRENTE/LADO/COSTAS) E REAVALIAÇÃO DO BLOCO
 </footer>
 </div>
@@ -462,7 +463,7 @@ const WEEKS = {
 };
 
 const DAYS = [
- {id:"seg",d:"SEG",g:"Peito sup",title:"Peito Superior",em:"+ Delt Lateral",foco:"PF3 · PF2",
+ {id:"seg",d:"A",g:"Peito sup",title:"Peito Superior",em:"+ Delt Lateral",foco:"PF3 · PF2",
   cardio:{t:"ZONA 2",p:"<b>20 min esteira inclinada</b> pós-treino · FC 130–140 bpm · conversa possível, mas com esforço."},
   warm:"Rotação externa na polia leve 2×15 · círculos de braço 20 p/ trás · 10 flexões lentas no banco. Depois, os 2 feeders do chest press fecham o aquecimento.",
   ex:[
@@ -473,7 +474,7 @@ const DAYS = [
    {n:"Elevação Lateral c/ Halteres",tag:["PF2"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Cotovelo liderando, sobe até a linha do ombro. Sem balanço de tronco.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Elevação Lateral na Polia","Elevação Lateral Máquina"]},
    {n:"Abdominal Máquina",tag:[],load:"30",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Expira contraindo, 2s de pico.",alts:["Crunch na Polia Alta","Prancha c/ Carga"]}
   ]},
- {id:"ter",d:"TER",g:"Costas esp",title:"Costas Espessura",em:"+ Posterior / Trapézio",foco:"PF1",
+ {id:"ter",d:"B",g:"Costas esp",title:"Costas Espessura",em:"+ Posterior / Trapézio",foco:"PF1",
   cardio:{t:"HIIT",p:"<b>12 min bike</b> pós-treino · 8 tiros de 20s forte / 40s leve · aquecer 2 min antes."},
   warm:"Retração escapular na polia 2×15 · facepull bem leve 1×20 · alongamento dinâmico de lat no suporte 2×20s. Depois, os 2 feeders da remada.",
   ex:[
@@ -484,7 +485,7 @@ const DAYS = [
    {n:"Facepull na Polia",tag:["PF1","POST. OMBRO"],load:"",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Corda na altura do rosto, puxa separando as mãos e rodando externamente.",alts:["Crucifixo Inverso Unilateral na Polia","Remada Alta c/ Corda"]},
    {n:"Encolhimento c/ Halteres",tag:[],load:"",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Sobe reto, segura 2s no topo. Sem rolar os ombros.",fin:"Rest-pause: 15s de pausa + repetições extras na última série",alts:["Encolhimento no Smith","Encolhimento Máquina"]}
   ]},
- {id:"qua",d:"QUA",g:"Perna",title:"Perna Completa",em:"Sessão principal",foco:"QUAD · POST · PANT",
+ {id:"qua",d:"C",g:"Perna",title:"Perna Completa",em:"Sessão principal",foco:"QUAD · POST · PANT",
   cardio:{t:"OFF",p:"<b>Sem cardio hoje.</b> Opcional: caminhada leve de 10 min para circulação. A sessão já é o estressor do dia."},
   warm:"5 min de bike leve · agachamento livre com peso do corpo 2×10 profundo · mobilidade de tornozelo na parede 2×8 por perna. Depois, os 2 feeders do leg press.",
   ex:[
@@ -495,7 +496,7 @@ const DAYS = [
    {n:"Cadeira Extensora",tag:["QUAD"],load:"120",inc:5,feed:0,sets:2,reps:"12–15",rest:75,cue:"Pico de contração 2s no topo.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Extensora Unilateral","Sissy Squat Assistido"]},
    {n:"Panturrilha Máquina",tag:["PANT"],load:"135",inc:5,feed:0,sets:4,reps:"10–15",rest:60,cue:"Pausa de 2s no alongamento embaixo. Sem quicar.",alts:["Panturrilha no Leg Press","Panturrilha em Pé no Smith"]}
   ]},
- {id:"qui",d:"QUI",g:"Ombro",title:"Delt Lateral",em:"+ Tríceps + Quad",foco:"PF2 · QUAD",
+ {id:"qui",d:"D",g:"Ombro",title:"Delt Lateral",em:"+ Tríceps + Quad",foco:"PF2 · QUAD",
   cardio:{t:"ZONA 2",p:"<b>25 min esteira ou escada</b> pós-treino · FC 130–140 bpm."},
   warm:"Rotação externa na polia 2×15 · elevação lateral SEM carga 1×20 lenta · círculos de braço. Depois, os 2 feeders do desenvolvimento.",
   ex:[
@@ -507,7 +508,7 @@ const DAYS = [
    {n:"Tríceps Corda",tag:["TRÍCEPS"],load:"55",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelo fixo, abre a corda no final.",alts:["Tríceps Barra Reta na Polia","Tríceps Unilateral na Polia"]},
    {n:"Tríceps Francês Unilateral na Polia",tag:["TRÍCEPS"],load:"",inc:2.5,feed:0,sets:2,reps:"12–15",rest:60,cue:"Alongamento máximo da cabeça longa atrás da cabeça.",fin:"Dropset: 2 quedas de ~25% na última série",alts:["Tríceps Testa c/ Halteres","Tríceps Francês c/ Corda"]}
   ]},
- {id:"sex",d:"SEX",g:"Costas larg",title:"Costas Largura",em:"+ Bíceps",foco:"PF1 · LATS",
+ {id:"sex",d:"E",g:"Costas larg",title:"Costas Largura",em:"+ Bíceps",foco:"PF1 · LATS",
   cardio:{t:"HIIT",p:"<b>15 min bike ou remo</b> pós-treino · 10 tiros de 20s forte / 40s leve."},
   warm:"Puxada bem leve 1×20 · retração escapular na barra 2×10 · alongamento dinâmico de lat. Depois, os 2 feeders da puxada alta.",
   ex:[
@@ -518,7 +519,7 @@ const DAYS = [
    {n:"Rosca Scott Máquina",tag:["BÍCEPS"],load:"82",inc:2.5,feed:0,sets:3,reps:"8–10",rest:60,cue:"Excêntrica de 3s, sem estender totalmente embaixo.",alts:["Rosca Direta Barra W","Rosca Banco 45° c/ Halteres"]},
    {n:"Rosca Martelo c/ Halteres",tag:["BÍCEPS"],load:"",inc:2.5,feed:0,sets:2,reps:"10–12",rest:60,cue:"Braquial e antebraço. Sobe sem balanço.",fin:"Rest-pause: 15s de pausa + repetições extras na última série",alts:["Rosca Martelo c/ Corda na Polia","Rosca Inversa c/ Barra"]}
   ]},
- {id:"sab",d:"SÁB",g:"Pump",title:"Pump Metabólico",em:"Peito Sup + Delts + Braços",foco:"PF3 · PF2",
+ {id:"sab",d:"F",g:"Pump",title:"Pump Metabólico",em:"Peito Sup + Delts + Braços",foco:"PF3 · PF2",
   cardio:{t:"ZONA 2",p:"<b>25–30 min</b> pós-treino · FC 130–140 bpm · maior sessão aeróbica da semana."},
   warm:"5 min esteira leve · rotação externa na polia 2×12 · 10 flexões lentas. Sessão de pump: cargas leves, aquecimento curto resolve.",
   ex:[
@@ -528,8 +529,7 @@ const DAYS = [
    {n:"Rosca Direta Barra W",tag:["BÍCEPS"],load:"",inc:2.5,feed:0,sets:3,reps:"10–12",rest:60,cue:"Cotovelos colados no tronco.",alts:["Rosca Alternada c/ Halteres","Rosca na Polia Barra Reta"]},
    {n:"Tríceps Corda (backoff)",tag:["TRÍCEPS"],load:"45",inc:2.5,feed:0,sets:3,reps:"12–15",rest:60,cue:"Carga reduzida, repetições altas.",alts:["Tríceps Barra Reta na Polia","Tríceps Unilateral na Polia"]},
    {n:"Abdominal Máquina",tag:[],load:"30",inc:2.5,feed:0,sets:3,reps:"12–15",rest:45,cue:"Fecha a semana. Pico de 2s.",alts:["Crunch na Polia Alta","Prancha c/ Carga"]}
-  ]},
- {id:"dom",d:"DOM",g:"Off",off:true}
+  ]}
 ];
 
 /* ================= STATE ================= */
@@ -542,7 +542,7 @@ let week=parseInt(store.get("week","1"));
 let dayIdx=parseInt(store.get("day","0"));
 let view=store.get("view","treino");
 if(!(week>=1&&week<=5))week=1;
-if(!(dayIdx>=0&&dayIdx<7))dayIdx=0;
+if(!(dayIdx>=0&&dayIdx<6))dayIdx=0;
 if(!["treino","tecnicas","progressao","coach"].includes(view))view="treino";
 
 /* Calendário automático: bloco inicia 13/07/2026 (segunda). Ao abrir o app num novo dia,
@@ -555,8 +555,7 @@ const START=new Date(2026,6,13);
   const days=Math.floor((now-START)/86400000);
   if(days<0)return;
   week=Math.min(5,Math.floor(days/7)+1);
-  dayIdx=({1:0,2:1,3:2,4:3,5:4,6:5,0:6})[now.getDay()];
-  store.set("week",week);store.set("day",dayIdx);
+  store.set("week",week);
 })();
 
 /* Motor de progressão: lê os logs de reps das semanas anteriores e aplica a regra R1 sozinho. */
@@ -611,7 +610,7 @@ function readinessHtml(d){
 
 function buildLog(d){
   const wk=WEEKS[week];
-  let out=`LOG ${d.d} — ${d.title} ${d.em} · Semana ${week} (${wk.label}) · ${new Date().toLocaleDateString("pt-BR")}\n`;
+  let out=`LOG Treino ${d.d} — ${d.title} ${d.em} · Semana ${week} (${wk.label}) · ${new Date().toLocaleDateString("pt-BR")}\n`;
   const rd=store.get(readyKey(d.id),"");
   if(rd){
     const p=rd.split(",").map(Number);
@@ -659,6 +658,21 @@ function exName(d,ei){
   return{name:ex.n,swapped:false,orig:ex.n};
 }
 
+/* ============ HISTÓRICO DE SESSÕES ============ */
+const doneKey=(w,did)=>`done_w${w}_${did}`;
+function progressForW(w,d){
+  let tot=0,ck=0;
+  d.ex.forEach((ex,ei)=>{
+    const n=w===5?Math.max(2,Math.round(ex.sets*WEEKS[5].mult)):ex.sets;
+    tot+=n;
+    for(let s=0;s<n;s++)if(store.get(`w${w}_${d.id}_e${ei}_s${s}`,"")==="1")ck++;
+  });
+  return tot?ck/tot:0;
+}
+function isDone(w,d){return store.get(doneKey(w,d.id),"")!==""||progressForW(w,d)>=1;}
+function doneCount(w){return DAYS.filter(d=>isDone(w,d)).length;}
+function totalDone(){let t=0;for(let w=1;w<=5;w++)t+=doneCount(w);return t;}
+
 /* ================= NAV ================= */
 function renderNav(){
   document.querySelectorAll(".nv").forEach(b=>{
@@ -678,7 +692,7 @@ function renderWeeks(){
   for(let w=1;w<=5;w++){
     const b=document.createElement("div");
     b.className="wk"+(w===week?" active":"");
-    b.innerHTML=`<div class="n">S${w}</div><span class="l">${WEEKS[w].label}</span>`;
+    b.innerHTML=`<div class="n">S${w}</div><span class="l">${WEEKS[w].label}</span><span class="wd">${doneCount(w)}/6</span>`;
     b.onclick=()=>{week=w;store.set("week",w);renderAll()};
     el.appendChild(b);
   }
@@ -689,6 +703,7 @@ function renderWeeks(){
        <span>ALVO: <b style="color:var(--acc)">${wk.rpe}</b></span>
        <span>TÉCNICAS: <b style="color:${wk.tech?'var(--acc)':'var(--dim)'}">${wk.tech?'FINISHER LIBERADO':'BLOQUEADAS'}</b></span>
        <span>CARDIO: <b style="color:var(--pf1)">${wk.cardio}</b></span>
+       <span>BLOCO: <b style="color:var(--ok)">${totalDone()}/30 sessões feitas</b></span>
      </div>`;
 }
 
@@ -709,7 +724,8 @@ function renderDays(){
   DAYS.forEach((d,i)=>{
     const b=document.createElement("div");
     b.className="day"+(i===dayIdx?" active":"")+(d.off?" off":"");
-    const pr=d.off?"":`<div class="prog-ring"><i style="width:${dayProgress(i)}%"></i></div>`;
+    const pct=isDone(week,d)?100:dayProgress(i);
+    const pr=`<div class="prog-ring"><i style="width:${pct}%"></i></div>`;
     b.innerHTML=`<div class="d">${d.d}</div><span class="g">${d.g}</span>${pr}`;
     b.onclick=()=>{dayIdx=i;store.set("day",i);renderAll()};
     el.appendChild(b);
@@ -814,7 +830,9 @@ function renderSession(){
   const cb=document.getElementById("copylog");
   if(cb)cb.onclick=()=>{
     const txt=buildLog(d);
-    const done=()=>{cb.classList.add("ok");cb.textContent="LOG COPIADO ✓ — cola no chat do coach";
+    store.set(doneKey(week,d.id),new Date().toLocaleDateString("pt-BR"));
+    renderWeeks();renderDays();
+    const done=()=>{cb.classList.add("ok");cb.textContent="LOG COPIADO ✓ — sessão registrada no histórico";
       setTimeout(()=>{cb.classList.remove("ok");cb.textContent="Copiar log da sessão"},3000);};
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done).catch(()=>{fallbackCopy(txt);done();});
@@ -841,7 +859,7 @@ function renderProg(){
   let html="";
   DAYS.forEach(d=>{
     if(d.off)return;
-    html+=`<div class="pday"><h4>${d.d} · ${d.title} <em>${d.em}</em></h4>
+    html+=`<div class="pday"><h4>Treino ${d.d} · ${d.title} <em>${d.em}</em></h4>
       <table class="ptab">
       <tr><th>Exercício</th><th>Range</th><th>Carga S1</th><th>Incremento*</th></tr>`;
     d.ex.forEach((ex,ei)=>{
