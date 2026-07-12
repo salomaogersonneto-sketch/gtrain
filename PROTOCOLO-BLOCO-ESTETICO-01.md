@@ -13,15 +13,15 @@
 ## 2. Estrutura semanal
 | Dia | Sessão | Cardio pós-treino |
 |---|---|---|
-| SEG | Peito superior + delt lateral (PF3·PF2) | Zona 2 · 20 min |
-| TER | Costas espessura + posterior/trapézio (PF1) | HIIT · 12 min (8× 20s/40s) |
-| QUA | Perna completa | sem cardio |
-| QUI | Delt lateral + tríceps + extensora 2ª freq (PF2) | Zona 2 · 25 min |
-| SEX | Costas largura + bíceps (lats) | HIIT · 15 min (10× 20s/40s) |
-| SÁB | Pump: peito sup backoff + laterais leves + braços | Zona 2 · 25-30 min |
-| DOM | OFF total | — |
+| Treino A | Peito superior + delt lateral (PF3·PF2) | Zona 2 · 20 min |
+| Treino B | Costas espessura + posterior/trapézio (PF1) | HIIT · 12 min (8× 20s/40s) |
+| Treino C | Quadríceps + panturrilha (leg press, hack, extensora finisher, afundo Smith, panturrilha) | sem cardio |
+| Treino D | Delt lateral + tríceps + extensora 2ª freq (PF2) | Zona 2 · 25 min |
+| Treino E | Costas largura + bíceps (lats) | HIIT · 15 min (10× 20s/40s) |
+| Treino F | Posterior de coxa (stiff, flexora) + pump: peito sup backoff, laterais leves, rosca W, abs | Zona 2 · 25-30 min |
+| OFF | 1 dia off por semana, onde encaixar (sequência A→F sempre na ordem) | — |
 
-Volume/semana: laterais 18 · peito sup 12 · meio de costas 15 · lats 9 · perna 21 · post. ombro 8 · bíceps 8 · tríceps 8. **Deltoide anterior: zero trabalho direto — nunca adicionar elevação frontal.**
+Volume/semana: laterais 18 · peito sup 12 · meio de costas 15 · lats 9 · perna 24 (2 dias) · post. ombro 8 · bíceps 8 · tríceps 5. **Deltoide anterior: zero trabalho direto — nunca adicionar elevação frontal.**
 
 ## 3. Onda de 5 semanas
 - **S1 Calibração:** RPE 7, piso do range, define cargas "calibrar".
@@ -42,6 +42,11 @@ Volume/semana: laterais 18 · peito sup 12 · meio de costas 15 · lats 9 · per
 ## 5. Cargas de referência (S1)
 Chest press inclinado 92,5 · Supino reto máq. 95 · Remada máq. fechada 95 · Puxada alta máq. 95 · Pulldown reto 47 · Crucifixo inverso máq. 90 · Militar sentado 55 · Elevação lateral máq. 40 (calibração em aberto: exigir 3 séries limpas com reps+RPE antes de mexer) · Leg press 45° 300 · Hack 90 (provisório, confirmar a RPE 8) · Extensora 120 (quinta ~105) · Mesa flexora 54 · Stiff halteres 56 (par somado) · Panturrilha 135 · Scott máq. 82 · Tríceps corda 55 (sáb ~45) · Abd. máq. 30. Demais: campo "calibrar" no app, definir na S1 a RPE 7.
 
+## 5b. Registro e prontidão
+- Reps+RPE registrados só nos compostos e finishers (registro enxuto); isoladores progridem por reps dentro do range e qualidade.
+- Prontidão amarela 2x na semana → cortar o HIIT do dia; vermelha → RPE 7, sem técnica, sem HIIT.
+- Cargas separadas por academia (Bodytech = referência oficial da progressão; Estação Saúde, Selfit, Smart Fit = calibrar no equipamento local).
+
 ## 6. Auditoria de log (o atleta cola o log gerado pelo app)
 Verificar: ranges cumpridos; RPE vs teto da semana; técnica só no finisher em S3-S4; prontidão informada. Correções padrão:
 - >2 séries a RPE 9 → -5% na carga do exercício violado na próxima sessão.
@@ -55,7 +60,7 @@ Fotos padronizadas: manhã, jejum, frente/lado/costas, mesma luz da referência 
 - Laterais/peito sup melhoraram → repetir ênfase 1 ciclo (ponto falho leva 2-3 blocos).
 - Meio de costas atrás → PF1 sobe para 18 séries/sem, peito cai para manutenção (8-10).
 - Nenhum incremento nos compostos na S4 → -10-15% volume total, ranges 5-8.
-- Pernas estagnadas → propor 2º dia de perna (nomear que 1x foi escolha do atleta).
+- Pernas estagnadas → subir afundo para 3 séries e avaliar 3º estímulo de quadríceps.
 
 ## 8. Nutrição e suplementação (inalterado)
 ~3.100 kcal · 250 g proteína/dia · carbo vegetal preferido · gordura funcional mínima. Creatina, whey, cafeína+teanina, pré-treino Évora. Sono 7h+ é parte do programa.
